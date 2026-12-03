@@ -2,11 +2,10 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'problems.context-menu-toggle-errors'
 
-export const test: Test = async ({ ContextMenu, expect, Extension, FileSystem, Locator, Main, Panel, Problems, Workspace }) => {
+export const test: Test = async ({ Command, ContextMenu, expect, Extension, FileSystem, Locator, Main, Panel, Problems }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/file1.xyz`, 'content 1')
-  await Workspace.setPath(tmpDir)
-  // @ts-ignore
+  await Command.execute('Workspace.setUri', tmpDir)
   await Extension.addWebExtension(import.meta.resolve('../fixtures/problems.one-problem'))
   await Main.openUri(`${tmpDir}/file1.xyz`)
   await Panel.openProblems()

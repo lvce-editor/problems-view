@@ -5,13 +5,14 @@ import { handleScrollBarCaptureLost } from '../src/parts/HandleScrollBarCaptureL
 import { handleScrollBarClick } from '../src/parts/HandleScrollBarClick/HandleScrollBarClick.ts'
 import { handleScrollBarMove } from '../src/parts/HandleScrollBarMove/HandleScrollBarMove.ts'
 import * as ProblemsViewMode from '../src/parts/ProblemsViewMode/ProblemsViewMode.ts'
+import { createTestProblem } from '../test-fixtures/CreateTestProblem.ts'
 
 const createScrollState = (): ProblemsState => ({
   ...createDefaultState(),
   finalDeltaY: 1000,
   height: 500,
   itemHeight: 20,
-  problems: Array.from({ length: 75 }, (_, index) => ({ message: `problem ${index}`, source: '', uri: `file://${index}` })) as any,
+  problems: Array.from({ length: 75 }, (_, index) => createTestProblem({ message: `problem ${index}`, uri: `file://${index}` })),
   scrollBarHeight: 100,
   viewMode: ProblemsViewMode.List,
   width: 800,

@@ -5,6 +5,8 @@ import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as GetProblemsIconVirtualDom from '../GetProblemsIconVirtualDom/GetProblemsIconVirtualDom.ts'
 import * as GetProblemSourceDetail from '../GetProblemSourceDetail/GetProblemSourceDetail.ts'
 
+const problemsTableRowOddClassName = mergeClassNames(ClassNames.ProblemsTableRow, ClassNames.ProblemsTableRowOdd)
+
 const rowItemNode: VirtualDomNode = {
   childCount: 1,
   className: ClassNames.ProblemsTableRowItem,
@@ -15,7 +17,7 @@ const getClassName = (isEven: boolean): string => {
   if (isEven) {
     return ClassNames.ProblemsTableRow
   }
-  return mergeClassNames(ClassNames.ProblemsTableRow, ClassNames.ProblemsTableRowOdd)
+  return problemsTableRowOddClassName
 }
 
 export const getProblemsTableRowVirtualDom = (problem: VisibleProblem): readonly VirtualDomNode[] => {

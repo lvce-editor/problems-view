@@ -10,8 +10,8 @@ const sourceUri = 'sample-source:///sample/src/main.ts'
 const previewUri = 'memfs:///preview/example.txt'
 
 test('loading and refreshing preview Problems never reads source editor services', async () => {
-  const commands: Record<string, (...args: readonly any[]) => unknown> = {
-    'Application.execute': async (applicationId: string, command: string): Promise<unknown> => {
+  const commands: Record<string, (...args: readonly unknown[]) => unknown> = {
+    'Application.execute': async (applicationId: unknown, command: unknown): Promise<unknown> => {
       expect(applicationId).toBe('preview')
       switch (command) {
         case 'GetActiveEditor.getActiveEditorId':
@@ -21,7 +21,7 @@ test('loading and refreshing preview Problems never reads source editor services
         case 'Workspace.getUri':
           return 'memfs:///preview'
         default:
-          throw new Error(`Unexpected application command: ${command}`)
+          throw new Error(`Unexpected application command: ${String(command)}`)
       }
     },
     'GetActiveEditor.getActiveEditorId': () => 10,

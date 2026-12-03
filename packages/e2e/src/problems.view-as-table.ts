@@ -2,12 +2,11 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'problems.view-as-table'
 
-export const test: Test = async ({ expect, Extension, FileSystem, Locator, Main, Panel, Problems, Workspace }) => {
+export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, Main, Panel, Problems }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/file1.xyz`, 'content 1')
-  await Workspace.setPath(tmpDir)
-  // @ts-ignore
+  await Command.execute('Workspace.setUri', tmpDir)
   await Extension.addWebExtension(import.meta.resolve('../fixtures/problems.one-problem'))
   await Main.openUri(`${tmpDir}/file1.xyz`)
   await Panel.openProblems()
@@ -37,8 +36,10 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Main,
   await expect(cellSource).toHaveText('xyz')
   const header = Locator('.ProblemsTableHeader')
   await expect(header).toHaveCSS('font-weight', '600')
-  await expect(header.locator('.ProblemsTableRow')).toHaveCSS('display', 'grid')
-  await expect(tableBody.locator('.ProblemsTableRow')).toHaveCSS('display', 'grid')
+  const problemsTableRow = header.locator('.ProblemsTableRow')
+  await expect(problemsTableRow).toHaveCSS('display', 'grid')
+  const problemsTableRow2 = tableBody.locator('.ProblemsTableRow')
+  await expect(problemsTableRow2).toHaveCSS('display', 'grid')
   await expect(cellMessage).toHaveCSS('text-overflow', 'ellipsis')
   const severityCell = tableBody.locator('.ProblemsTableRowItem').nth(0)
   await expect(severityCell).toHaveCSS('width', '30px')

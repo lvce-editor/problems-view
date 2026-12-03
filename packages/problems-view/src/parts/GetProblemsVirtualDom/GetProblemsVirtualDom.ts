@@ -13,6 +13,9 @@ import * as ProblemStrings from '../ProblemStrings/ProblemStrings.ts'
 import * as ProblemsViewMode from '../ProblemsViewMode/ProblemsViewMode.ts'
 import * as TabIndex from '../TabIndex/TabIndex.ts'
 
+const problemsClassName = mergeClassNames(ClassNames.Viewlet, ClassNames.Problems)
+const problemsContentTableClassName = mergeClassNames(ClassNames.ProblemsContent, ClassNames.ProblemsContentTable)
+
 export const getProblemsVirtualDom = (
   viewMode: number,
   problems: readonly VisibleProblem[],
@@ -26,7 +29,7 @@ export const getProblemsVirtualDom = (
 ): readonly VirtualDomNode[] => {
   const baseDom = {
     childCount: isSmall ? 2 : 1,
-    className: mergeClassNames(ClassNames.Viewlet, ClassNames.Problems),
+    className: problemsClassName,
     onBlur: DomEventListenerFunctions.HandleBlur,
     onContextMenu: DomEventListenerFunctions.HandleContextMenu,
     onWheel: DomEventListenerFunctions.HandleWheel,
@@ -48,8 +51,7 @@ export const getProblemsVirtualDom = (
 
   const itemsDom = GetProblemsItemsVirtualDom.getProblemsVirtualDom(viewMode, problems, filterValue, message, problemCount, workspaceUri)
   const scrollBarDom = GetScrollBarVirtualDom.getScrollBarVirtualDom(scrollBarHeight, scrollBarActive)
-  const contentClassName =
-    viewMode === ProblemsViewMode.Table ? mergeClassNames(ClassNames.ProblemsContent, ClassNames.ProblemsContentTable) : ClassNames.ProblemsContent
+  const contentClassName = viewMode === ProblemsViewMode.Table ? problemsContentTableClassName : ClassNames.ProblemsContent
   const contentDom = {
     childCount: scrollBarDom.length > 0 ? 2 : 1,
     className: contentClassName,

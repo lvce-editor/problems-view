@@ -31,7 +31,6 @@ export const renderEventListeners = (): readonly DomEventListener[] => {
     },
     {
       name: DomEventListenerFunctions.HandleFilterInput,
-      // @ts-ignore
       params: ['handleFilterInput', EventExpression.TargetValue, InputSource.User],
     },
     {

@@ -12,7 +12,7 @@ test('getProblemSourceDetail does not repeat a syntax code in the source', () =>
 
 test('getProblemSourceDetail with only source', () => {
   expect(getProblemSourceDetail('eslint', '')).toBe('eslint ')
-  expect(getProblemSourceDetail('ts', '' as any)).toBe('ts ')
+  expect(getProblemSourceDetail('ts', '')).toBe('ts ')
 })
 
 test('getProblemSourceDetail with only code', () => {
@@ -22,5 +22,5 @@ test('getProblemSourceDetail with only code', () => {
 
 test('getProblemSourceDetail with neither source nor code', () => {
   expect(getProblemSourceDetail('', '')).toBe(' ')
-  expect(getProblemSourceDetail('', '' as any)).toBe(' ')
+  expect(getProblemSourceDetail('', '')).toBe(' ')
 })

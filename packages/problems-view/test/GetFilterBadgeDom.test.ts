@@ -16,8 +16,12 @@ test('getFilterBadgeDom returns empty array when badgeText is empty string', () 
   expect(result).toEqual([])
 })
 
-test('getFilterBadgeDom returns correct virtual DOM structure with badge text', () => {
-  const result = getFilterBadgeDom('5')
+test.each([
+  { name: 'getFilterBadgeDom returns correct virtual DOM structure with badge text', value: '5', value2: '5' },
+  { name: 'getFilterBadgeDom with text containing multiple characters', value: '10 errors', value2: '10 errors' },
+  { name: 'getFilterBadgeDom with special characters in badge text', value: '⚠ 3 warnings', value2: '⚠ 3 warnings' },
+] as const)('$name', ({ value, value2 }) => {
+  const result = getFilterBadgeDom(value)
 
   expect(result).toHaveLength(2)
   expect(result[0]).toEqual({
@@ -27,39 +31,7 @@ test('getFilterBadgeDom returns correct virtual DOM structure with badge text', 
   })
   expect(result[1]).toEqual({
     childCount: 0,
-    text: '5',
-    type: 12,
-  })
-})
-
-test('getFilterBadgeDom with text containing multiple characters', () => {
-  const result = getFilterBadgeDom('10 errors')
-
-  expect(result).toHaveLength(2)
-  expect(result[0]).toEqual({
-    childCount: 1,
-    className: 'FilterBadge',
-    type: VirtualDomElements.Div,
-  })
-  expect(result[1]).toEqual({
-    childCount: 0,
-    text: '10 errors',
-    type: 12,
-  })
-})
-
-test('getFilterBadgeDom with special characters in badge text', () => {
-  const result = getFilterBadgeDom('⚠ 3 warnings')
-
-  expect(result).toHaveLength(2)
-  expect(result[0]).toEqual({
-    childCount: 1,
-    className: 'FilterBadge',
-    type: VirtualDomElements.Div,
-  })
-  expect(result[1]).toEqual({
-    childCount: 0,
-    text: '⚠ 3 warnings',
+    text: value2,
     type: 12,
   })
 })
