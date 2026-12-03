@@ -2,11 +2,11 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'problems.active-file-change-empty'
 
-export const test: Test = async ({ expect, FileSystem, Locator, Main, Panel, Problems, Workspace }) => {
+export const test: Test = async ({ Command, expect, FileSystem, Locator, Main, Panel, Problems }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const fileUri = `${tmpDir}/file.txt`
   await FileSystem.writeFile(fileUri, 'content')
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   await Main.openUri(fileUri)
   await Panel.openProblems()
 

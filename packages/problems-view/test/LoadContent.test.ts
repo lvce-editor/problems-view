@@ -15,7 +15,7 @@ RendererWorker.registerMockRpc({
 })
 
 const registerEditorWorker = (
-  commands: Readonly<Record<string, (...args: readonly any[]) => any>>,
+  commands: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>,
   activeUri = 'file:///test.ts',
 ): ReturnType<typeof EditorWorker.registerMockRpc> => {
   return EditorWorker.registerMockRpc({
@@ -106,42 +106,14 @@ test('loadContent with empty savedState uses defaults', async () => {
   expect(mockRpc.invocations).toEqual([['Editor.getUri', 1], ['Editor.getProblems']])
 })
 
-test('loadContent with savedState containing viewMode', async () => {
-  using mockRpc = registerEditorWorker({
-    'Editor.getProblems': () => [],
-  })
-  const state: ProblemsState = createDefaultState()
-  const savedState = {
-    viewMode: ProblemsViewMode.Table,
-  }
-  const result = await loadContent(state, savedState)
-  expect(result.viewMode).toBe(ProblemsViewMode.Table)
-  expect(mockRpc.invocations).toEqual([['Editor.getUri', 1], ['Editor.getProblems']])
-})
-
-test('loadContent with savedState containing filterValue', async () => {
-  using mockRpc = registerEditorWorker({
-    'Editor.getProblems': () => [],
-  })
-  const state: ProblemsState = createDefaultState()
-  const savedState = {
-    filterValue: 'test filter',
-  }
-  const result = await loadContent(state, savedState)
-  expect(result.filterValue).toBe('test filter')
-  expect(mockRpc.invocations).toEqual([['Editor.getUri', 1], ['Editor.getProblems']])
-})
-
-test('loadContent with savedState containing collapsedUris', async () => {
-  using mockRpc = registerEditorWorker({
-    'Editor.getProblems': () => [],
-  })
-  const state: ProblemsState = createDefaultState()
-  const savedState = {
-    collapsedUris: ['file:///test1.ts', 'file:///test2.ts'],
-  }
-  const result = await loadContent(state, savedState)
-  expect(result.collapsedUris).toEqual(['file:///test1.ts', 'file:///test2.ts'])
+test.each([
+  { name: 'viewMode', savedState: { viewMode: ProblemsViewMode.Table } },
+  { name: 'filterValue', savedState: { filterValue: 'test filter' } },
+  { name: 'collapsedUris', savedState: { collapsedUris: ['file:///test1.ts', 'file:///test2.ts'] } },
+] as const)('loadContent restores $name from saved state', async ({ savedState }) => {
+  using mockRpc = registerEditorWorker({ 'Editor.getProblems': () => [] })
+  const result = await loadContent(createDefaultState(), savedState)
+  expect(result).toMatchObject(savedState)
   expect(mockRpc.invocations).toEqual([['Editor.getUri', 1], ['Editor.getProblems']])
 })
 

@@ -16,10 +16,7 @@ export const getRelativeParentUri = (uri: string, workspaceUri: string): string 
     return ''
   }
   const parentUri = normalizedUri.slice(0, slashIndex)
-  if (schemeRootRegex.test(parentUri)) {
-    return ''
-  }
-  if (parentUri === normalizedWorkspaceUri) {
+  if (parentUri === normalizedWorkspaceUri || schemeRootRegex.test(parentUri)) {
     return ''
   }
   if (normalizedWorkspaceUri && parentUri.startsWith(`${normalizedWorkspaceUri}/`)) {

@@ -15,7 +15,7 @@ const getClassName = (isEven: boolean): string => {
   if (isEven) {
     return ClassNames.ProblemsTableRow
   }
-  return mergeClassNames(ClassNames.ProblemsTableRow, ClassNames.ProblemsTableRowOdd)
+  return ClassNames.ProblemsTableOddRow
 }
 
 export const getProblemsTableRowVirtualDom = (problem: VisibleProblem): readonly VirtualDomNode[] => {

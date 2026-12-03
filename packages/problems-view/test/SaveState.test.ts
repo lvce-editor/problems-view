@@ -5,6 +5,7 @@ import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaul
 import * as InputSource from '../src/parts/InputSource/InputSource.ts'
 import * as ProblemsViewMode from '../src/parts/ProblemsViewMode/ProblemsViewMode.ts'
 import { saveState } from '../src/parts/SaveState/SaveState.ts'
+import { createTestProblem } from '../test-fixtures/CreateTestProblem.ts'
 
 test('saveState should extract viewMode, filterValue, and collapsedUris from ProblemsState', () => {
   const state: ProblemsState = {
@@ -44,7 +45,7 @@ test('saveState should preserve all other state properties but only return the r
   const state: ProblemsState = {
     ...createDefaultState(),
     collapsedUris: ['file:///collapsed1.ts', 'file:///collapsed2.ts', 'file:///collapsed3.ts'],
-    filteredProblems: [{ id: '2', message: 'filtered' } as any],
+    filteredProblems: [createTestProblem({ message: 'filtered' })],
     filterValue: 'complex filter',
     focusedIndex: 5,
     height: 400,
@@ -54,7 +55,7 @@ test('saveState should preserve all other state properties but only return the r
     maxLineY: 20,
     message: 'some message',
     minLineY: 10,
-    problems: [{ id: '1', message: 'test' } as any],
+    problems: [createTestProblem({ message: 'test' })],
     smallWidthBreakPoint: 800,
     uid: 999,
     viewMode: ProblemsViewMode.Table,

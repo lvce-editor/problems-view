@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'problems.active-file-change'
 
-export const test: Test = async ({ expect, FileSystem, Locator, Main, Panel, Problems, Workspace }) => {
+export const test: Test = async ({ Command, expect, FileSystem, Locator, Main, Panel, Problems }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const firstUri = `${tmpDir}/first.txt`
   const secondUri = `${tmpDir}/second.txt`
@@ -10,7 +10,7 @@ export const test: Test = async ({ expect, FileSystem, Locator, Main, Panel, Pro
     { content: 'first', uri: firstUri },
     { content: 'second', uri: secondUri },
   ])
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   await Main.openUri(firstUri)
   await Main.openUri(secondUri)
   await Panel.openProblems()

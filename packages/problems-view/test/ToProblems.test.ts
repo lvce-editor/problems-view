@@ -1,4 +1,5 @@
 import { test, expect } from '@jest/globals'
+import type { Diagnostic } from '../src/parts/Diagnostic/Diagnostic.ts'
 import * as ProblemType from '../src/parts/ProblemType/ProblemType.ts'
 import { toProblems } from '../src/parts/ToProblems/ToProblems.ts'
 
@@ -62,7 +63,7 @@ test('toProblems falls back to default item values for missing diagnostic fields
       type: undefined,
       uri: 'file:///workspace/defaults.ts',
     },
-  ] as any
+  ] as unknown as readonly Diagnostic[]
   const problems = toProblems(diagnostics)
   expect(problems[1]).toEqual({
     code: '',
@@ -131,6 +132,7 @@ test('toProblems adds related locations beneath their diagnostic without increas
     {
       code: 2322,
       columnIndex: 8,
+      listItemType: 0,
       message: "Type 'number' is not assignable to type 'string'.",
       relatedInformation: [
         {
@@ -147,7 +149,7 @@ test('toProblems adds related locations beneath their diagnostic without increas
       type: 'error',
       uri: 'file:///workspace/main.ts',
     },
-  ] as any
+  ]
 
   const problems = toProblems(diagnostics)
 

@@ -6,54 +6,24 @@ test('noProblemsDetected returns correct string', () => {
   expect(result).toBe('No problems have been detected in the workspace.')
 })
 
-test('getMessage returns no problems message when count is 0', () => {
-  const result = ProblemStrings.getMessage(0)
-  expect(result).toBe('No problems have been detected in the workspace.')
+test.each([
+  [0, 'No problems have been detected in the workspace.'],
+  [5, 'Some problems have been detected in the workspace.'],
+  [1, 'Some problems have been detected in the workspace.'],
+  [-1, 'Some problems have been detected in the workspace.'],
+  [1_000_000, 'Some problems have been detected in the workspace.'],
+] as const)('getMessage formats the provided values', (count, expected) => {
+  expect(ProblemStrings.getMessage(count)).toBe(expected)
 })
 
-test('getMessage returns problems detected message when count is greater than 0', () => {
-  const result = ProblemStrings.getMessage(5)
-  expect(result).toBe('Some problems have been detected in the workspace.')
-})
-
-test('getMessage returns problems detected message when count is 1', () => {
-  const result = ProblemStrings.getMessage(1)
-  expect(result).toBe('Some problems have been detected in the workspace.')
-})
-
-test('getMessage returns problems detected message for negative count', () => {
-  const result = ProblemStrings.getMessage(-1)
-  expect(result).toBe('Some problems have been detected in the workspace.')
-})
-
-test('getMessage returns problems detected message for very large count', () => {
-  const result = ProblemStrings.getMessage(1_000_000)
-  expect(result).toBe('Some problems have been detected in the workspace.')
-})
-
-test('atLineColumn returns formatted line and column string', () => {
-  const result = ProblemStrings.atLineColumn(10, 5)
-  expect(result).toBe('[Ln 10, Col 5]')
-})
-
-test('atLineColumn returns formatted string for line 1 and column 1', () => {
-  const result = ProblemStrings.atLineColumn(1, 1)
-  expect(result).toBe('[Ln 1, Col 1]')
-})
-
-test('atLineColumn returns formatted string for line 0 and column 0', () => {
-  const result = ProblemStrings.atLineColumn(0, 0)
-  expect(result).toBe('[Ln 0, Col 0]')
-})
-
-test('atLineColumn returns formatted string for negative line and column', () => {
-  const result = ProblemStrings.atLineColumn(-5, -3)
-  expect(result).toBe('[Ln -5, Col -3]')
-})
-
-test('atLineColumn returns formatted string for very large line and column', () => {
-  const result = ProblemStrings.atLineColumn(999_999, 888_888)
-  expect(result).toBe('[Ln 999999, Col 888888]')
+test.each([
+  [10, 5, '[Ln 10, Col 5]'],
+  [1, 1, '[Ln 1, Col 1]'],
+  [0, 0, '[Ln 0, Col 0]'],
+  [-5, -3, '[Ln -5, Col -3]'],
+  [999_999, 888_888, '[Ln 999999, Col 888888]'],
+] as const)('atLineColumn formats the provided values', (line, column, expected) => {
+  expect(ProblemStrings.atLineColumn(line, column)).toBe(expected)
 })
 
 test('copy returns copy string', () => {
@@ -86,39 +56,16 @@ test('filter returns filter string', () => {
   expect(result).toBe('Filter')
 })
 
-test('showingOf returns formatted showing count string', () => {
-  const result = ProblemStrings.showingOf(5, 10)
-  expect(result).toBe('Showing 5 of 10 ')
-})
-
-test('showingOf returns formatted string when visible equals total', () => {
-  const result = ProblemStrings.showingOf(10, 10)
-  expect(result).toBe('Showing 10 of 10 ')
-})
-
-test('showingOf returns formatted string when visible is 0', () => {
-  const result = ProblemStrings.showingOf(0, 10)
-  expect(result).toBe('Showing 0 of 10 ')
-})
-
-test('showingOf returns formatted string when total is 0', () => {
-  const result = ProblemStrings.showingOf(0, 0)
-  expect(result).toBe('Showing 0 of 0 ')
-})
-
-test('showingOf returns formatted string when visible is 1', () => {
-  const result = ProblemStrings.showingOf(1, 5)
-  expect(result).toBe('Showing 1 of 5 ')
-})
-
-test('showingOf returns formatted string when visible is greater than total', () => {
-  const result = ProblemStrings.showingOf(15, 10)
-  expect(result).toBe('Showing 15 of 10 ')
-})
-
-test('showingOf returns formatted string for negative values', () => {
-  const result = ProblemStrings.showingOf(-5, -10)
-  expect(result).toBe('Showing -5 of -10 ')
+test.each([
+  [5, 10, 'Showing 5 of 10 '],
+  [10, 10, 'Showing 10 of 10 '],
+  [0, 10, 'Showing 0 of 10 '],
+  [0, 0, 'Showing 0 of 0 '],
+  [1, 5, 'Showing 1 of 5 '],
+  [15, 10, 'Showing 15 of 10 '],
+  [-5, -10, 'Showing -5 of -10 '],
+] as const)('showingOf formats the provided values', (visible, total, expected) => {
+  expect(ProblemStrings.showingOf(visible, total)).toBe(expected)
 })
 
 test('source returns source string', () => {

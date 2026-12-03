@@ -2,6 +2,7 @@ import { expect, test } from '@jest/globals'
 import { EditorWorker, RendererWorker } from '@lvce-editor/rpc-registry'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { handleActiveEditorChange, handleDiagnosticsChange } from '../src/parts/HandleActiveEditorChange/HandleActiveEditorChange.ts'
+import { createTestProblem } from '../test-fixtures/CreateTestProblem.ts'
 
 RendererWorker.registerMockRpc({
   'GetActiveEditor.getVisibleEditorUris': () => ['file:///old.ts', 'file:///new.ts', 'file:///active.ts', 'file:///inactive.ts'],
@@ -33,7 +34,7 @@ test('clears diagnostics when the last editor closes', async () => {
   const oldState = {
     ...createDefaultState(),
     activeUri: 'file:///old.ts',
-    problems: [{ uri: 'file:///old.ts' }] as any,
+    problems: [createTestProblem({ uri: 'file:///old.ts' })],
   }
   const result = await handleActiveEditorChange(oldState, '')
   expect(result.activeUri).toBe('')
@@ -61,7 +62,7 @@ test('clears stale diagnostics when the new provider fails', async () => {
   const state = {
     ...createDefaultState(),
     activeUri: 'file:///old.ts',
-    problems: [{ uri: 'file:///old.ts' }] as any,
+    problems: [createTestProblem({ uri: 'file:///old.ts' })],
   }
   const result = await handleActiveEditorChange(state, 'file:///new.ts')
   expect(result.activeUri).toBe('file:///new.ts')
@@ -76,7 +77,7 @@ test('refreshes problems when diagnostics for the active uri change', async () =
   const state = {
     ...createDefaultState(),
     activeUri: 'file:///active.ts',
-    problems: [{ message: 'stale', uri: 'file:///active.ts' }] as any,
+    problems: [createTestProblem({ message: 'stale', uri: 'file:///active.ts' })],
   }
 
   const result = await handleDiagnosticsChange(state, 'file:///active.ts')

@@ -2,16 +2,17 @@ import { expect, test } from '@jest/globals'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { handleIconThemeChange } from '../src/parts/HandleIconThemeChange/HandleIconThemeChange.ts'
+import { createTestProblem } from '../test-fixtures/CreateTestProblem.ts'
 
 test('rebuilds file icons for the current problems', async () => {
   using mockRpc = RendererWorker.registerMockRpc({
     'IconTheme.getFileIcon': ({ name }: Readonly<{ name: string }>) => `/new-theme/${name}.svg`,
   })
   const problems = [
-    { fileName: 'file1.ts', uri: 'file:///file1.ts' },
-    { fileName: 'file1.ts', uri: 'file:///file1.ts' },
-    { fileName: 'file2.js', uri: 'file:///file2.js' },
-  ] as any
+    createTestProblem({ fileName: 'file1.ts', uri: 'file:///file1.ts' }),
+    createTestProblem({ fileName: 'file1.ts', uri: 'file:///file1.ts' }),
+    createTestProblem({ fileName: 'file2.js', uri: 'file:///file2.js' }),
+  ]
   const state = {
     ...createDefaultState(),
     fileIconCache: { 'file:///file1.ts': '/old-theme/file1.svg' },

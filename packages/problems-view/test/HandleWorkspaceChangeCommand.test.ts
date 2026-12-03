@@ -2,16 +2,17 @@ import { expect, test } from '@jest/globals'
 import { commandMap } from '../src/parts/CommandMap/CommandMap.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as ProblemsStates from '../src/parts/ProblemsStates/ProblemsStates.ts'
+import { createTestProblem } from '../test-fixtures/CreateTestProblem.ts'
 
 test('clears stale problems when the workspace changes', async () => {
   const uid = 1
   const oldState = {
     ...createDefaultState(),
     activeUri: 'file:///old-workspace/settings.json',
-    filteredProblems: [{ message: 'stale warning', uri: 'file:///old-workspace/settings.json' }] as any,
-    listItems: [{ message: 'stale warning', uri: 'file:///old-workspace/settings.json' }] as any,
+    filteredProblems: [createTestProblem({ message: 'stale warning', uri: 'file:///old-workspace/settings.json' })],
+    listItems: [{ message: 'stale warning', uri: 'file:///old-workspace/settings.json' }],
     message: 'Some problems have been detected in the workspace.',
-    problems: [{ message: 'stale warning', uri: 'file:///old-workspace/settings.json' }] as any,
+    problems: [createTestProblem({ message: 'stale warning', uri: 'file:///old-workspace/settings.json' })],
     uid,
     workspaceUri: 'file:///old-workspace',
   }
@@ -34,7 +35,7 @@ test('preserves problems when the workspace path is unchanged', async () => {
   const uid = 2
   const state = {
     ...createDefaultState(),
-    problems: [{ message: 'current warning', uri: 'file:///workspace/settings.json' }] as any,
+    problems: [createTestProblem({ message: 'current warning', uri: 'file:///workspace/settings.json' })],
     uid,
     workspaceUri: 'file:///workspace',
   }
@@ -51,8 +52,8 @@ test('clears diagnostics on a runtime reset after the workspace URI has been rep
   const state = {
     ...createDefaultState(),
     activeUri: 'file:///old-workspace/file.xyz',
-    filteredProblems: [{ message: 'stale', uri: 'file:///old-workspace/file.xyz' }] as any,
-    problems: [{ message: 'stale', uri: 'file:///old-workspace/file.xyz' }] as any,
+    filteredProblems: [createTestProblem({ message: 'stale', uri: 'file:///old-workspace/file.xyz' })],
+    problems: [createTestProblem({ message: 'stale', uri: 'file:///old-workspace/file.xyz' })],
     uid,
     workspaceUri: 'file:///new-workspace',
   }

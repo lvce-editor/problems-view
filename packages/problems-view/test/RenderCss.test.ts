@@ -5,7 +5,7 @@ import * as ProblemListItemType from '../src/parts/ProblemListItemType/ProblemLi
 import * as ProblemType from '../src/parts/ProblemType/ProblemType.ts'
 import { renderCss } from '../src/parts/RenderCss/RenderCss.ts'
 
-const createProblem = (listItemType: number, uri: string): Problem => {
+const createProblem = (listItemType: number): Problem => {
   return {
     code: '',
     columnIndex: 1,
@@ -19,7 +19,7 @@ const createProblem = (listItemType: number, uri: string): Problem => {
     setSize: 1,
     source: '',
     type: ProblemType.Error,
-    uri,
+    uri: 'file:///file.ts',
   }
 }
 
@@ -38,11 +38,7 @@ test('renderCss generates matching rules for unique visible indents', () => {
   const newState = {
     ...oldState,
     maxLineY: 3,
-    problems: [
-      createProblem(ProblemListItemType.Expanded, 'file:///file.ts'),
-      createProblem(ProblemListItemType.Item, 'file:///file.ts'),
-      createProblem(ProblemListItemType.Item, 'file:///file.ts'),
-    ],
+    problems: [createProblem(ProblemListItemType.Expanded), createProblem(ProblemListItemType.Item), createProblem(ProblemListItemType.Item)],
     uid: 12,
   }
   const result = renderCss(oldState, newState)
