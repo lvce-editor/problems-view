@@ -1,5 +1,5 @@
 import type { VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
-import { mergeClassNames, VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
+import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import type { VisibleProblem } from '../VisibleProblem/VisibleProblem.ts'
 import * as ActionType from '../ActionType/ActionType.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
@@ -12,9 +12,6 @@ import * as InputName from '../InputName/InputName.ts'
 import * as ProblemStrings from '../ProblemStrings/ProblemStrings.ts'
 import * as ProblemsViewMode from '../ProblemsViewMode/ProblemsViewMode.ts'
 import * as TabIndex from '../TabIndex/TabIndex.ts'
-
-const problemsClassName = mergeClassNames(ClassNames.Viewlet, ClassNames.Problems)
-const problemsContentTableClassName = mergeClassNames(ClassNames.ProblemsContent, ClassNames.ProblemsContentTable)
 
 export const getProblemsVirtualDom = (
   viewMode: number,
@@ -29,7 +26,7 @@ export const getProblemsVirtualDom = (
 ): readonly VirtualDomNode[] => {
   const baseDom = {
     childCount: isSmall ? 2 : 1,
-    className: problemsClassName,
+    className: ClassNames.ViewletProblems,
     onBlur: DomEventListenerFunctions.HandleBlur,
     onContextMenu: DomEventListenerFunctions.HandleContextMenu,
     onWheel: DomEventListenerFunctions.HandleWheel,
@@ -51,7 +48,7 @@ export const getProblemsVirtualDom = (
 
   const itemsDom = GetProblemsItemsVirtualDom.getProblemsVirtualDom(viewMode, problems, filterValue, message, problemCount, workspaceUri)
   const scrollBarDom = GetScrollBarVirtualDom.getScrollBarVirtualDom(scrollBarHeight, scrollBarActive)
-  const contentClassName = viewMode === ProblemsViewMode.Table ? problemsContentTableClassName : ClassNames.ProblemsContent
+  const contentClassName = viewMode === ProblemsViewMode.Table ? ClassNames.ProblemsTableContent : ClassNames.ProblemsContent
   const contentDom = {
     childCount: scrollBarDom.length > 0 ? 2 : 1,
     className: contentClassName,

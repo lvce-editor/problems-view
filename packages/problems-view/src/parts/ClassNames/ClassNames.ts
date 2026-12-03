@@ -33,3 +33,7 @@ export const ScrollBarSmall = 'ScrollBarSmall'
 export const ScrollBarThumb = 'ScrollBarThumb'
 export const ScrollBarThumbActive = 'ScrollBarThumbActive'
 export const Viewlet = 'Viewlet'
+
+export const ViewletProblems = `${Viewlet} ${Problems}`
+export const ProblemsTableContent = `${ProblemsContent} ${ProblemsContentTable}`
+export const ProblemsTableOddRow = `${ProblemsTableRow} ${ProblemsTableRowOdd}`
