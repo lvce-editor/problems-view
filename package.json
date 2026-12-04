@@ -24,7 +24,7 @@
     "printWidth": 150
   },
   "devDependencies": {
-    "@lvce-editor/eslint-config": "^19.0.1",
+    "@lvce-editor/eslint-config": "^19.1.0",
     "@lvce-editor/renderer-process": "30.55.2",
     "@lvce-editor/shared-process": "^0.122.18",
     "@lvce-editor/static-server": "^0.122.18",
