@@ -137,6 +137,26 @@ export const renderCss = (oldState: ProblemsState, newState: ProblemsState): Vie
 .Problems .ProblemsTableDivider0 {
   pointer-events: none;
   cursor: default;
+}
+.Problems .ProblemActions {
+  display: inline-flex;
+  flex: none;
+  gap: 4px;
+  margin-left: 4px;
+}
+.Problems .ProblemAction {
+  background: var(--ButtonSecondaryBackground, #3a3d41);
+  border: none;
+  border-radius: 2px;
+  color: var(--ButtonSecondaryForeground, #ffffff);
+  cursor: pointer;
+  font: inherit;
+  line-height: 16px;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+.Problems .ProblemAction:hover {
+  background: var(--ButtonSecondaryHoverBackground, #45494e);
 }`,
     ...dividerRules,
     `.ProblemsTableRow {

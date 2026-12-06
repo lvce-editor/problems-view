@@ -1,4 +1,6 @@
 export interface Diagnostic {
+  // Untrusted extension data, validated by getDiagnosticActions.
+  readonly actions?: unknown
   readonly code: string | number
   readonly columnIndex: number
   readonly listItemType: number

@@ -3,6 +3,7 @@ import type { VisibleProblem } from '../VisibleProblem/VisibleProblem.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as GetBadgeVirtualDom from '../GetBadgeVirtualDom/GetBadgeVirtualDom.ts'
 import * as GetChevronVirtualDom from '../GetChevronVirtualDom/GetChevronVirtualDom.ts'
+import * as GetDiagnosticActionsVirtualDom from '../GetDiagnosticActionsVirtualDom/GetDiagnosticActionsVirtualDom.ts'
 import * as GetFileIconVirtualDom from '../GetFileIconVirtualDom/GetFileIconVirtualDom.ts'
 import * as GetProblemClassName from '../GetProblemClassName/GetProblemClassName.ts'
 import * as GetProblemsIconVirtualDom from '../GetProblemsIconVirtualDom/GetProblemsIconVirtualDom.ts'
@@ -37,6 +38,7 @@ const problemAtNode: VirtualDomNode = {
 
 export const getProblemVirtualDom = (problem: VisibleProblem, workspaceUri = ''): readonly VirtualDomNode[] => {
   const {
+    actions,
     code,
     columnIndex,
     fileName,
@@ -91,13 +93,14 @@ export const getProblemVirtualDom = (problem: VisibleProblem, workspaceUri = '')
     className: ClassNames.ProblemLabel,
     type: VirtualDomElements.Div,
   }
+  const actionsDom = GetDiagnosticActionsVirtualDom.getDiagnosticActionsVirtualDom(actions)
   const dom: VirtualDomNode[] = [
     {
       ariaLevel: level,
       ariaPosInSet: posInSet,
       ariaSelected: isActive,
       ariaSetSize: setSize,
-      childCount: 3,
+      childCount: actionsDom.length > 0 ? 4 : 3,
       className,
       role: AriaRoles.TreeItem,
       tabIndex: isActive ? 0 : -1,
@@ -115,6 +118,6 @@ export const getProblemVirtualDom = (problem: VisibleProblem, workspaceUri = '')
   } else {
     dom.push(text(message))
   }
-  dom.push(problemAtNode, text(GetProblemSourceDetail.getProblemSourceDetail(source, code)), text(lineColumn))
+  dom.push(problemAtNode, text(GetProblemSourceDetail.getProblemSourceDetail(source, code)), text(lineColumn), ...actionsDom)
   return dom
 }

@@ -25,4 +25,5 @@ export const buildE2eExtensions = async (): Promise<void> => {
   await buildE2eExtension('problems.two-problems')
   await buildE2eExtension('problems.related-location')
   await buildE2eExtension('problems.settings-diagnostics')
+  await buildE2eExtension('problems.actions')
 }

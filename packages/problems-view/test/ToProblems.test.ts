@@ -209,3 +209,33 @@ test.each([
   expect(problems.every((problem) => typeof problem.type === 'number')).toBe(true)
   expect(diagnostic.type).toBe(type)
 })
+
+test('toProblems keeps valid diagnostic actions and drops invalid ones', () => {
+  const diagnostics: readonly Diagnostic[] = [
+    {
+      actions: [null, { command: 'xyz.fix', label: null }, { args: ['a'], command: 'xyz.fix', label: 'Fix Problem' }],
+      code: '',
+      columnIndex: 0,
+      listItemType: 0,
+      message: 'error',
+      rowIndex: 0,
+      source: 'xyz',
+      type: 'error',
+      uri: '/test/file.xyz',
+    },
+    {
+      actions: 'Fix Problem',
+      code: '',
+      columnIndex: 0,
+      listItemType: 0,
+      message: 'other error',
+      rowIndex: 1,
+      source: 'xyz',
+      type: 'error',
+      uri: '/test/file.xyz',
+    },
+  ]
+  const problems = toProblems(diagnostics)
+  expect(problems[1].actions).toEqual([{ args: ['a'], command: 'xyz.fix', label: 'Fix Problem' }])
+  expect(problems[2]).not.toHaveProperty('actions')
+})

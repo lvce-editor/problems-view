@@ -1,12 +1,16 @@
 import type { Diagnostic, RelatedDiagnosticInformation } from '../Diagnostic/Diagnostic.ts'
 import type { Problem } from '../Problem/Problem.ts'
+import type { ProblemAction } from '../ProblemAction/ProblemAction.ts'
+import { getDiagnosticActions } from '../GetDiagnosticActions/GetDiagnosticActions.ts'
 import { getProblemType } from '../GetProblemType/GetProblemType.ts'
 import * as ProblemListItemType from '../ProblemListItemType/ProblemListItemType.ts'
 import * as ProblemType from '../ProblemType/ProblemType.ts'
 
 const toProblem = (diagnostic: Diagnostic, index: number): DeepMutable<Problem> => {
   const { code, columnIndex, message, rowIndex, source, type, uri } = diagnostic
+  const actions = getDiagnosticActions(diagnostic.actions)
   return {
+    ...(actions.length > 0 && { actions: actions as DeepMutable<ProblemAction>[] }),
     code: code || '',
     columnIndex: columnIndex || 0,
     count: 0,

@@ -1,4 +1,7 @@
+import type { ProblemAction } from '../ProblemAction/ProblemAction.ts'
+
 export interface Problem {
+  readonly actions?: readonly ProblemAction[]
   readonly code: string | number
   readonly columnIndex: number
   readonly count: number
