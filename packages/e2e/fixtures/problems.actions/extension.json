@@ -1,0 +1,31 @@
+{
+  "browser": "dist/main.js",
+  "isolated": true,
+  "diagnosticProviders": [
+    {
+      "id": "xyz-diagnostics",
+      "languageId": "xyz"
+    }
+  ],
+  "languages": [
+    {
+      "id": "xyz",
+      "extensions": [".xyz"]
+    }
+  ],
+  "commands": [
+    {
+      "id": "xyz.openFixedFile",
+      "label": "Open Fixed File"
+    },
+    {
+      "id": "xyz.throwError",
+      "label": "Throw Error"
+    },
+    {
+      "id": "xyz.rejectWithString",
+      "label": "Reject With String"
+    }
+  ],
+  "activation": ["onDiagnostic:xyz", "onCommand:xyz.openFixedFile", "onCommand:xyz.throwError", "onCommand:xyz.rejectWithString"]
+}

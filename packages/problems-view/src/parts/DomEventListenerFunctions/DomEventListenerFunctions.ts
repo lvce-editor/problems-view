@@ -14,3 +14,4 @@ export const HandleViewAsTable = 13
 export const HandleColumnResizeStart = 16
 export const HandleColumnResizeMove = 17
 export const HandleColumnResizeEnd = 18
+export const HandleProblemActionClick = 19

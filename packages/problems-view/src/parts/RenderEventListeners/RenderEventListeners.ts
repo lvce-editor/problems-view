@@ -42,6 +42,11 @@ export const renderEventListeners = (): readonly DomEventListener[] => {
       params: ['handleClickAt', EventExpression.ClientX, EventExpression.ClientY],
     },
     {
+      name: DomEventListenerFunctions.HandleProblemActionClick,
+      params: ['handleProblemActionClick', 'event.target.dataset.action', EventExpression.ClientX, EventExpression.ClientY],
+      stopPropagation: true,
+    } as DomEventListener,
+    {
       name: DomEventListenerFunctions.HandleClickMoreFilters,
       params: ['handleClickMoreFilters', EventExpression.ClientX, EventExpression.ClientY],
     },

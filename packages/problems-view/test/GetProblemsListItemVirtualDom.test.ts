@@ -2,6 +2,7 @@ import { test, expect } from '@jest/globals'
 import { VirtualDomElements, AriaRoles } from '@lvce-editor/virtual-dom-worker'
 import type { VisibleProblem } from '../src/parts/VisibleProblem/VisibleProblem.ts'
 import * as ClassNames from '../src/parts/ClassNames/ClassNames.ts'
+import * as DomEventListenerFunctions from '../src/parts/DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import { getProblemVirtualDom } from '../src/parts/GetProblemsListItemVirtualDom/GetProblemsListItemVirtualDom.ts'
 import * as ProblemListItemType from '../src/parts/ProblemListItemType/ProblemListItemType.ts'
 import * as ProblemType from '../src/parts/ProblemType/ProblemType.ts'
@@ -364,4 +365,61 @@ test('getProblemVirtualDom leaves message unchanged when filter matches source',
       type: VirtualDomElements.Text,
     },
   ])
+})
+
+test('getProblemVirtualDom renders diagnostic actions as buttons', () => {
+  const problem: VisibleProblem = {
+    ...baseProblem,
+    actions: [
+      { args: [], command: 'xyz.install', label: 'Install Dependencies' },
+      { args: [], command: 'xyz.ignore', label: 'Ignore' },
+    ],
+    filterValueLength: 0,
+    icon: '',
+    isActive: false,
+    isCollapsed: false,
+    level: 2,
+    listItemType: ProblemListItemType.Item,
+  }
+  const dom = getProblemVirtualDom(problem)
+  expect(dom[0].childCount).toBe(4)
+  expect(dom.slice(-5)).toEqual([
+    { childCount: 2, className: ClassNames.ProblemActions, type: VirtualDomElements.Span },
+    {
+      childCount: 1,
+      className: ClassNames.ProblemAction,
+      'data-action': '0',
+      name: 'Install Dependencies',
+      onClick: DomEventListenerFunctions.HandleProblemActionClick,
+      tabIndex: -1,
+      type: VirtualDomElements.Button,
+    },
+    { childCount: 0, text: 'Install Dependencies', type: VirtualDomElements.Text },
+    {
+      childCount: 1,
+      className: ClassNames.ProblemAction,
+      'data-action': '1',
+      name: 'Ignore',
+      onClick: DomEventListenerFunctions.HandleProblemActionClick,
+      tabIndex: -1,
+      type: VirtualDomElements.Button,
+    },
+    { childCount: 0, text: 'Ignore', type: VirtualDomElements.Text },
+  ])
+})
+
+test('getProblemVirtualDom omits the actions container without actions', () => {
+  const problem: VisibleProblem = {
+    ...baseProblem,
+    actions: [],
+    filterValueLength: 0,
+    icon: '',
+    isActive: false,
+    isCollapsed: false,
+    level: 2,
+    listItemType: ProblemListItemType.Item,
+  }
+  const dom = getProblemVirtualDom(problem)
+  expect(dom[0].childCount).toBe(3)
+  expect(dom.some((node) => node.className === ClassNames.ProblemActions)).toBe(false)
 })

@@ -2,6 +2,7 @@ import type { VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
 import { mergeClassNames, text, VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import type { VisibleProblem } from '../VisibleProblem/VisibleProblem.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
+import * as GetDiagnosticActionsVirtualDom from '../GetDiagnosticActionsVirtualDom/GetDiagnosticActionsVirtualDom.ts'
 import * as GetProblemsIconVirtualDom from '../GetProblemsIconVirtualDom/GetProblemsIconVirtualDom.ts'
 import * as GetProblemSourceDetail from '../GetProblemSourceDetail/GetProblemSourceDetail.ts'
 
@@ -19,12 +20,13 @@ const getClassName = (isEven: boolean): string => {
 }
 
 export const getProblemsTableRowVirtualDom = (problem: VisibleProblem): readonly VirtualDomNode[] => {
-  const { code, isActive, isEven, message, source, type, uri } = problem
+  const { actions, code, isActive, isEven, message, source, type, uri } = problem
   // TODO problems are grouped by uri, depending
   // on which renderer is used the data needs to look different
   if (!message) {
     return []
   }
+  const actionsDom = GetDiagnosticActionsVirtualDom.getDiagnosticActionsVirtualDom(actions)
   const dom = [
     {
       childCount: 5,
@@ -36,8 +38,12 @@ export const getProblemsTableRowVirtualDom = (problem: VisibleProblem): readonly
     GetProblemsIconVirtualDom.getProblemsIconVirtualDom(type),
     rowItemNode,
     text(GetProblemSourceDetail.getProblemSourceDetail(source, code)),
-    rowItemNode,
+    {
+      ...rowItemNode,
+      childCount: actionsDom.length > 0 ? 2 : 1,
+    },
     text(message),
+    ...actionsDom,
     rowItemNode,
     text(uri),
     rowItemNode,

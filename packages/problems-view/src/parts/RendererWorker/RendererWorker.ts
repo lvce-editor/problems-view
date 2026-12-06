@@ -63,3 +63,15 @@ export const set = (rpc: Rpc): void => {
 export const writeClipBoardText = (text: string): Promise<void> => {
   return RendererWorker.writeClipBoardText(text)
 }
+
+export const executeExtensionCommand = async (command: string, args: readonly unknown[], applicationId?: string): Promise<void> => {
+  if (applicationId === undefined) {
+    await RendererWorker.invoke('ExtensionHost.executeCommand', command, ...args)
+  } else {
+    await RendererWorker.invoke('Application.execute', applicationId, 'ExtensionHost.executeCommand', command, ...args)
+  }
+}
+
+export const showErrorDialog = async (error: unknown): Promise<void> => {
+  await RendererWorker.showErrorDialog(error)
+}
