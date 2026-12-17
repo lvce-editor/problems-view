@@ -2,11 +2,12 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'problems.nested-folder-label'
 
-export const test: Test = async ({ expect, Extension, FileSystem, Locator, Main, Panel, Workspace }) => {
+export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, Main, Panel }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const uri = `${tmpDir}/src/nested/file1.xyz`
   await FileSystem.setFiles([{ content: 'content 1', uri }])
-  await Workspace.setUri(tmpDir)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright has no typed Workspace.setUri
+  await Command.execute('Workspace.setUri', tmpDir)
   await Extension.addWebExtension(import.meta.resolve('../fixtures/problems.one-problem'))
   await Main.openUri(uri)
   await Panel.openProblems()

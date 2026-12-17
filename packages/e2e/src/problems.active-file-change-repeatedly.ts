@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'problems.active-file-change-repeatedly'
 
-export const test: Test = async ({ expect, FileSystem, Locator, Main, Panel, Problems, Workspace }) => {
+export const test: Test = async ({ Command, expect, FileSystem, Locator, Main, Panel, Problems }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const firstUri = `${tmpDir}/first.txt`
   const secondUri = `${tmpDir}/second.txt`
@@ -12,7 +12,8 @@ export const test: Test = async ({ expect, FileSystem, Locator, Main, Panel, Pro
     { content: 'second', uri: secondUri },
     { content: 'third', uri: thirdUri },
   ])
-  await Workspace.setUri(tmpDir)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright has no typed Workspace.setUri
+  await Command.execute('Workspace.setUri', tmpDir)
   await Main.openUri(firstUri)
   await Main.openUri(secondUri)
   await Main.openUri(thirdUri)

@@ -2,14 +2,15 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'problems.action-multiple'
 
-export const test: Test = async ({ expect, Extension, FileSystem, Locator, Main, Panel, Workspace }) => {
+export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, Main, Panel }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.setFiles([
     { content: 'content 1', uri: `${tmpDir}/multiple.xyz` },
     { content: 'fixed content', uri: `${tmpDir}/fixed.xyz` },
   ])
-  await Workspace.setUri(tmpDir)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright has no typed Workspace.setUri
+  await Command.execute('Workspace.setUri', tmpDir)
   await Extension.addWebExtension(import.meta.resolve('../fixtures/problems.actions'))
   await Main.openUri(`${tmpDir}/multiple.xyz`)
   await Panel.openProblems()
