@@ -2,11 +2,11 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'problems.click-highlight-switch'
 
-export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, Main, Panel }) => {
+export const test: Test = async ({ expect, Extension, FileSystem, Locator, Main, Panel, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const uri = `${tmpDir}/file1.xyz`
   await FileSystem.writeFile(uri, 'first line\nerror line\nwarning line')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
   await Extension.addWebExtension(import.meta.resolve(`../fixtures/${name}`))
   await Main.openUri(uri)
   await Panel.openProblems()

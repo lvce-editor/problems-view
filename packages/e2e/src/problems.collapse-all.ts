@@ -5,12 +5,12 @@ export const name = 'problems.collapse-all'
 // The extension fixture for this collapse-all scenario is missing.
 export const skip = 1
 
-export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, Main, Panel }) => {
+export const test: Test = async ({ expect, Extension, FileSystem, Locator, Main, Panel, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/file1.xyz`, 'content 1')
 
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
   await Extension.addWebExtension(import.meta.resolve(`../fixtures/${name}`))
 
   await Main.openUri(`${tmpDir}/file1.xyz`)

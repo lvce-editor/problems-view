@@ -2,11 +2,11 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'problems.workspace-relative-path'
 
-export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, Main, Panel }) => {
+export const test: Test = async ({ expect, Extension, FileSystem, Locator, Main, Panel, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const uri = `${tmpDir}/src/file.xyz`
   await FileSystem.writeFile(uri, 'content')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
   await Extension.addWebExtension(import.meta.resolve('../fixtures/problems.one-problem'))
 
   await Main.openUri(uri)

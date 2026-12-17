@@ -2,11 +2,11 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'problems.click-table-keeps-focus'
 
-export const test: Test = async ({ Command, Editor, expect, Extension, FileSystem, Locator, Main, Panel, Problems }) => {
+export const test: Test = async ({ Editor, expect, Extension, FileSystem, Locator, Main, Panel, Problems, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const uri = `${tmpDir}/file1.xyz`
   await FileSystem.writeFile(uri, 'first line\nsecond line')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
   await Extension.addWebExtension(import.meta.resolve('../fixtures/problems.click-focuses-editor'))
   await Main.openUri(uri)
   await Panel.openProblems()

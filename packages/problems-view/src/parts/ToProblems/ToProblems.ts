@@ -7,7 +7,7 @@ import * as ProblemListItemType from '../ProblemListItemType/ProblemListItemType
 import * as ProblemType from '../ProblemType/ProblemType.ts'
 
 const toProblem = (diagnostic: Diagnostic, index: number): DeepMutable<Problem> => {
-  const { code, columnIndex, message, rowIndex, source, type, uri } = diagnostic
+  const { code, columnIndex, message = '', rowIndex, source = '', type, uri } = diagnostic
   const actions = getDiagnosticActions(diagnostic.actions)
   return {
     ...(actions.length > 0 && { actions: actions as DeepMutable<ProblemAction>[] }),
@@ -17,11 +17,11 @@ const toProblem = (diagnostic: Diagnostic, index: number): DeepMutable<Problem> 
     fileName: '',
     level: 2,
     listItemType: ProblemListItemType.Item,
-    message: message || '',
+    message: message,
     posInSet: index,
     rowIndex: rowIndex || 0,
     setSize: 1,
-    source: source || '',
+    source: source,
     type: getProblemType(type),
     uri,
   }

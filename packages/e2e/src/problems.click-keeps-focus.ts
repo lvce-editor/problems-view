@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'problems.click-keeps-focus'
 
-export const test: Test = async ({ Command, Editor, expect, Extension, FileSystem, Locator, Main, Panel }) => {
+export const test: Test = async ({ Command, Editor, expect, Extension, FileSystem, Locator, Main, Panel, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const fileUri = `${tmpDir}/file1.xyz`
   const otherUri = `${tmpDir}/other.txt`
@@ -10,7 +10,7 @@ export const test: Test = async ({ Command, Editor, expect, Extension, FileSyste
     { content: 'first line\nsecond line', uri: fileUri },
     { content: 'other editor', uri: otherUri },
   ])
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
   await Extension.addWebExtension(import.meta.resolve('../fixtures/problems.click-focuses-editor'))
   await Main.openUri(otherUri)
   await Main.openUri(fileUri)

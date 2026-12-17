@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'problems.related-location'
 
-export const test: Test = async ({ Command, Editor, expect, Extension, FileSystem, Locator, Main, Panel }) => {
+export const test: Test = async ({ Editor, expect, Extension, FileSystem, Locator, Main, Panel, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const mainUri = `${tmpDir}/main.xyz`
   const typesUri = `${tmpDir}/types.xyz`
@@ -10,7 +10,7 @@ export const test: Test = async ({ Command, Editor, expect, Extension, FileSyste
     { content: 'value', uri: mainUri },
     { content: 'first line\ntarget declaration', uri: typesUri },
   ])
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
   await Extension.addWebExtension(import.meta.resolve(`../fixtures/${name}`))
   await Main.openUri(mainUri)
   await Panel.openProblems()

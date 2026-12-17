@@ -2,14 +2,14 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'problems.action-mixed-valid-and-invalid'
 
-export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, Main, Panel }) => {
+export const test: Test = async ({ expect, Extension, FileSystem, Locator, Main, Panel, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.setFiles([
     { content: 'content 1', uri: `${tmpDir}/mixed.xyz` },
     { content: 'fixed content', uri: `${tmpDir}/fixed.xyz` },
   ])
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
   await Extension.addWebExtension(import.meta.resolve('../fixtures/problems.actions'))
   await Main.openUri(`${tmpDir}/mixed.xyz`)
   await Panel.openProblems()

@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'problems.active-file-filter-preserved'
 
-export const test: Test = async ({ Command, expect, FileSystem, Locator, Main, Panel, Problems }) => {
+export const test: Test = async ({ expect, FileSystem, Locator, Main, Panel, Problems, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const firstUri = `${tmpDir}/first.txt`
   const secondUri = `${tmpDir}/second.txt`
@@ -10,7 +10,7 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, Main, P
     { content: 'first', uri: firstUri },
     { content: 'second', uri: secondUri },
   ])
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
   await Main.openUri(firstUri)
   await Main.openUri(secondUri)
   await Panel.open('Problems')

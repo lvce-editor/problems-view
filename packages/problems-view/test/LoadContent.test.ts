@@ -54,7 +54,7 @@ test('a diagnostics refresh is not overwritten by an older initial load', async 
       requestCount++
       if (requestCount === 1) {
         initialRequestStarted.resolve()
-        return await initialProblems.promise
+        return initialProblems.promise
       }
       return [{ message: 'current', uri: 'file:///test.ts' }]
     },
