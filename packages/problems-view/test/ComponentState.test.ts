@@ -1,5 +1,4 @@
 import { beforeEach, expect, test } from '@jest/globals'
-import type { ProblemsState } from '../src/parts/ProblemsState/ProblemsState.ts'
 import { commandMap } from '../src/parts/CommandMap/CommandMap.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { diff2 } from '../src/parts/Diff2/Diff2.ts'
