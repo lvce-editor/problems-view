@@ -17,8 +17,10 @@ export const test: Test = async ({ Command, Editor, expect, Extension, FileSyste
   await Main.openUri(fileUri)
   await Panel.openProblems()
 
-  const problem = Locator('.Problem').nth(1)
+  const problems = Locator('.Problem')
+  const problem = problems.nth(1)
   const highlighted = Locator('.EditorProblemsHighlightedRow')
+  await expect(problems).toHaveCount(2)
   // eslint-disable-next-line e2e/no-direct-click -- Exercise native row focus and the rendered pointer handler.
   await problem.click()
   await expect(problem).toBeFocused()

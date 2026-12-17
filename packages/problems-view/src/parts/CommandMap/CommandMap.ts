@@ -3,6 +3,7 @@ import { collapseAll } from '../CollapseAll/CollapseAll.ts'
 import * as CopyMessage from '../CopyMessage/CopyMessage.ts'
 import * as Create from '../Create/Create.ts'
 import * as Diff2 from '../Diff2/Diff2.ts'
+import * as Dispose from '../Dispose/Dispose.ts'
 import * as FocusIndex from '../FocusIndex/FocusIndex.ts'
 import { getComponentDom } from '../GetComponentDom/GetComponentDom.ts'
 import { getComponentState } from '../GetComponentState/GetComponentState.ts'
@@ -53,6 +54,7 @@ export const commandMap = {
   'Problems.copyMessage': WrapCommand.wrapCommand(CopyMessage.copyMessage),
   'Problems.create': Create.create,
   'Problems.diff2': Diff2.diff2,
+  'Problems.dispose': Dispose.dispose,
   'Problems.focusIndex': WrapCommand.wrapCommand(FocusIndex.focusIndex),
   'Problems.getCommandIds': getCommandIds,
   'Problems.getComponentDom': getComponentDomForUid,

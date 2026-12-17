@@ -1,8 +1,12 @@
 import type { ProblemsState } from '../ProblemsState/ProblemsState.ts'
 import * as ProblemsStates from '../ProblemsStates/ProblemsStates.ts'
 
-const applyComponentState = (currentState: ProblemsState, state: ProblemsState): ProblemsState => {
-  if (!state || typeof state !== 'object' || Array.isArray(state)) {
+const isProblemsState = (state: unknown): state is ProblemsState => {
+  return Boolean(state) && typeof state === 'object' && !Array.isArray(state)
+}
+
+const applyComponentState = (currentState: ProblemsState, state: unknown): ProblemsState => {
+  if (!isProblemsState(state)) {
     throw new TypeError('Problems state must be an object')
   }
   const { uid } = state

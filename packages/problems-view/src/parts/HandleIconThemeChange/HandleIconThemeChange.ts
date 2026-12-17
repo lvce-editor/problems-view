@@ -5,6 +5,7 @@ export const handleIconThemeChange = async (state: ProblemsState): Promise<Probl
   const { problems } = state
   const fileIconCache = await GetFileIcons.getFileIcons(problems, {})
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- wrapCommand commands return a full state; this repo has no AsyncCommandContext commands yet.
     ...state,
     fileIconCache,
   }
