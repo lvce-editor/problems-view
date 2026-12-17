@@ -6,6 +6,10 @@ export const startProblemsRequest = (uid: number): number => {
   return request
 }
 
+export const disposeProblemsRequest = (uid: number): void => {
+  latestRequestByUid.delete(uid)
+}
+
 export const isLatestProblemsRequest = (uid: number, request: number): boolean => {
   return latestRequestByUid.get(uid) === request
 }

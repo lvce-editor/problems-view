@@ -6,6 +6,7 @@ export const haveSameCollapsedUris = (oldState: ProblemsState, newState: Problem
   if (oldCollapsedUris === newCollapsedUris) {
     return true
   }
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- Problems.setComponentState can install state objects from RPC without collapsedUris.
   if (!oldCollapsedUris || !newCollapsedUris) {
     return false
   }

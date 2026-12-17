@@ -1,5 +1,4 @@
 import { beforeEach, expect, test } from '@jest/globals'
-import type { ProblemsState } from '../src/parts/ProblemsState/ProblemsState.ts'
 import { commandMap } from '../src/parts/CommandMap/CommandMap.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { diff2 } from '../src/parts/Diff2/Diff2.ts'
@@ -57,7 +56,7 @@ test('sets the full component state and renders the changed filter', async () =>
 test.each([null, [], 'invalid', 1])('rejects invalid component state %p without changing state', async (value: unknown) => {
   const before = ProblemsStates.get(uid)
 
-  await expect(commandMap['Problems.setComponentState'](uid, value as ProblemsState)).rejects.toThrow('Problems state must be an object')
+  await expect(commandMap['Problems.setComponentState'](uid, value)).rejects.toThrow('Problems state must be an object')
 
   expect(ProblemsStates.get(uid)).toEqual(before)
 })

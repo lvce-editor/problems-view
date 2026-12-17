@@ -14,6 +14,7 @@ const refreshProblems = async (state: ProblemsState, activeUri: string, request:
     return state
   }
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- wrapCommand commands return a full state; the ProblemsRequest token discards superseded refreshes.
     ...state,
     activeUri,
     fileIconCache: newFileIconCache,

@@ -1,8 +1,12 @@
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import { commandMap } from '../src/parts/CommandMap/CommandMap.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as ProblemsStates from '../src/parts/ProblemsStates/ProblemsStates.ts'
 import { createTestProblem } from '../test-fixtures/CreateTestProblem.ts'
+
+beforeEach(() => {
+  ProblemsStates.clear()
+})
 
 test('clears stale problems when the workspace changes', async () => {
   const uid = 1
