@@ -7,7 +7,7 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
     { content: 'content 1', uri: `${tmpDir}/file1.js` },
     { content: 'plain text', uri: `${tmpDir}/active.txt` },
   ])
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright has no typed Workspace.setUri
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
   await Extension.addWebExtension(import.meta.resolve('../fixtures/problems.enable-diagnostics'))
   await Extension.disableWorkspace('test.enable-diagnostics')
