@@ -10,7 +10,6 @@ export const test: Test = async ({ Command, Editor, expect, Extension, FileSyste
     { content: 'first line\nsecond line', uri: fileUri },
     { content: 'other editor', uri: otherUri },
   ])
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
   await Extension.addWebExtension(import.meta.resolve('../fixtures/problems.click-focuses-editor'))
   await Main.openUri(otherUri)

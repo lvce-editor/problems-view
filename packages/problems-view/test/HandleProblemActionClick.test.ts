@@ -47,7 +47,7 @@ test('executes the clicked action with its arguments', async () => {
   const result = await handleProblemActionClick(createState(), '0', 50, 11)
 
   expect(result.focusedIndex).toBe(0)
-  expect(rendererRpc.invocations).toEqual([['ExtensionHost.executeCommand', 'xyz.install', 'file:///workspace']])
+  expect(rendererRpc.invocations).toStrictEqual([['ExtensionHost.executeCommand', 'xyz.install', 'file:///workspace']])
 })
 
 test('executes the second action', async () => {
@@ -57,7 +57,7 @@ test('executes the second action', async () => {
 
   await handleProblemActionClick(createState(), '1', 50, 11)
 
-  expect(rendererRpc.invocations).toEqual([['ExtensionHost.executeCommand', 'xyz.ignore']])
+  expect(rendererRpc.invocations).toStrictEqual([['ExtensionHost.executeCommand', 'xyz.ignore']])
 })
 
 test('executes the action in the problems view application', async () => {
@@ -67,7 +67,9 @@ test('executes the action in the problems view application', async () => {
 
   await handleProblemActionClick(createState({ applicationId: 'app-1' }), '0', 50, 11)
 
-  expect(rendererRpc.invocations).toEqual([['Application.execute', 'app-1', 'ExtensionHost.executeCommand', 'xyz.install', 'file:///workspace']])
+  expect(rendererRpc.invocations).toStrictEqual([
+    ['Application.execute', 'app-1', 'ExtensionHost.executeCommand', 'xyz.install', 'file:///workspace'],
+  ])
 })
 
 test('shows an error dialog when the action fails', async () => {
@@ -82,7 +84,7 @@ test('shows an error dialog when the action fails', async () => {
   const result = await handleProblemActionClick(createState(), '0', 50, 11)
 
   expect(result.focusedIndex).toBe(0)
-  expect(rendererRpc.invocations).toEqual([
+  expect(rendererRpc.invocations).toStrictEqual([
     ['ExtensionHost.executeCommand', 'xyz.install', 'file:///workspace'],
     ['ErrorHandling.showErrorDialog', error],
   ])
@@ -93,7 +95,7 @@ test.each([undefined, null, '', '-1', '2', '1.5', 'abc', 0])('ignores invalid ac
 
   await handleProblemActionClick(createState(), actionIndex, 50, 11)
 
-  expect(rendererRpc.invocations).toEqual([])
+  expect(rendererRpc.invocations).toStrictEqual([])
 })
 
 test('ignores clicks outside of problems', async () => {
@@ -102,7 +104,7 @@ test('ignores clicks outside of problems', async () => {
   const result = await handleProblemActionClick(createState(), '0', 50, 500)
 
   expect(result.focusedIndex).toBe(-1)
-  expect(rendererRpc.invocations).toEqual([])
+  expect(rendererRpc.invocations).toStrictEqual([])
 })
 
 test('ignores problems without actions', async () => {
@@ -112,5 +114,5 @@ test('ignores problems without actions', async () => {
   await handleProblemActionClick(createState({ problems: [problemWithoutActions] }), '0', 50, 11)
 
   expect(actions).toHaveLength(2)
-  expect(rendererRpc.invocations).toEqual([])
+  expect(rendererRpc.invocations).toStrictEqual([])
 })

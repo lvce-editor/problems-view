@@ -12,23 +12,30 @@ beforeEach(() => {
 
 test('render2 returns renderer commands when no direct renderer is connected', () => {
   const uid = 1
-  const oldState = createDefaultState()
-  const newState = { ...oldState, filterValue: 'error', uid }
+  const oldState = { ...createDefaultState(), uid }
+  const newState = { ...oldState, filterValue: 'error' }
   ProblemsStates.set(uid, oldState, newState)
 
-  expect(Render2.render2(uid, [DiffType.RenderFilterValue])).toEqual([['Viewlet.setValueByName', uid, 'ProblemsInput', 'error']])
+  const commands = Render2.render2(uid, [DiffType.RenderFilterValue]) as readonly (readonly unknown[])[]
+
+  // The filter value also changes the filtered list, so diff2 adds dom and css renders
+  expect(commands.map((command) => command[0])).toStrictEqual(['Viewlet.setValueByName', 'Viewlet.setDom2', 'Viewlet.setCss'])
+  expect(commands[0]).toStrictEqual(['Viewlet.setValueByName', uid, 'ProblemsInput', 'error'])
 })
 
 test('render2 queues renderer commands and returns a lightweight commit marker', async () => {
   const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 17)
   RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
   const uid = 2
-  const oldState = createDefaultState()
-  const newState = { ...oldState, filterValue: 'error', uid }
+  const oldState = { ...createDefaultState(), uid }
+  const newState = { ...oldState, filterValue: 'error' }
   ProblemsStates.set(uid, oldState, newState)
 
   const result = await Render2.render2(uid, [DiffType.RenderFilterValue])
 
-  expect(queueCommands).toHaveBeenCalledWith(uid, [['Viewlet.setValueByName', uid, 'ProblemsInput', 'error']])
-  expect(result).toEqual([['Viewlet.commitPending', uid, 17]])
+  expect(queueCommands).toHaveBeenCalledTimes(1)
+  const [queuedUid, queuedCommands] = queueCommands.mock.calls[0]
+  expect(queuedUid).toBe(uid)
+  expect(queuedCommands[0]).toStrictEqual(['Viewlet.setValueByName', uid, 'ProblemsInput', 'error'])
+  expect(result).toStrictEqual([['Viewlet.commitPending', uid, 17]])
 })

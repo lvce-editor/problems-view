@@ -27,7 +27,7 @@ test('returns the existing cache when there are no problems', async () => {
   const fileIconCache = { 'file:///cached.ts': '/icons/cached.svg' }
 
   await expect(getFileIcons([], fileIconCache)).resolves.toBe(fileIconCache)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('requests missing file icons and caches them by uri', async () => {
@@ -42,11 +42,11 @@ test('requests missing file icons and caches them by uri', async () => {
 
   const result = await getFileIcons(problems, {})
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     'file:///workspace/file1.ts': '/icons/file1.ts.svg',
     'file:///workspace/file2.js': '/icons/file2.js.svg',
   })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['IconTheme.getFileIcon', { name: 'file1.ts' }],
     ['IconTheme.getFileIcon', { name: 'file2.js' }],
   ])
@@ -60,9 +60,9 @@ test('reuses cached icons and supports files without a name', async () => {
 
   const result = await getFileIcons(problems, { 'file:///cached.ts': '/icons/cached.svg' })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     'file:///cached.ts': '/icons/cached.svg',
     'untitled:': '',
   })
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })

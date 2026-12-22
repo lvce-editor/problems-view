@@ -19,11 +19,11 @@ test('loads cross-file diagnostics when the active file changes', async () => {
   const result = await handleActiveEditorChange({ ...createDefaultState(), activeUri: 'file:///old.ts' }, 'file:///new.ts')
   expect(result.activeUri).toBe('file:///new.ts')
   expect(result.problems).toHaveLength(4)
-  expect(result.fileIconCache).toEqual({
+  expect(result.fileIconCache).toStrictEqual({
     'file:///new.ts': '/icons/new.ts.svg',
     'file:///old.ts': '/icons/old.ts.svg',
   })
-  expect(new Set(result.problems.map((problem) => problem.uri))).toEqual(new Set(['file:///old.ts', 'file:///new.ts']))
+  expect(new Set(result.problems.map((problem) => problem.uri))).toStrictEqual(new Set(['file:///old.ts', 'file:///new.ts']))
   expect(result.message).toBe('Some problems have been detected in the workspace.')
 })
 
@@ -38,10 +38,10 @@ test('clears diagnostics when the last editor closes', async () => {
   }
   const result = await handleActiveEditorChange(oldState, '')
   expect(result.activeUri).toBe('')
-  expect(result.problems).toEqual([])
-  expect(result.filteredProblems).toEqual([])
+  expect(result.problems).toStrictEqual([])
+  expect(result.filteredProblems).toStrictEqual([])
   expect(result.message).toBe('No problems have been detected in the workspace.')
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('does nothing when the active uri is unchanged', async () => {
@@ -50,7 +50,7 @@ test('does nothing when the active uri is unchanged', async () => {
   })
   const state = { ...createDefaultState(), activeUri: 'file:///same.ts' }
   await expect(handleActiveEditorChange(state, 'file:///same.ts')).resolves.toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('clears stale diagnostics when the new provider fails', async () => {
@@ -66,7 +66,7 @@ test('clears stale diagnostics when the new provider fails', async () => {
   }
   const result = await handleActiveEditorChange(state, 'file:///new.ts')
   expect(result.activeUri).toBe('file:///new.ts')
-  expect(result.problems).toEqual([])
+  expect(result.problems).toStrictEqual([])
   expect(result.message).toBe('Error: provider failed')
 })
 
@@ -86,7 +86,7 @@ test('refreshes problems when diagnostics for the active uri change', async () =
   expect(result.problems).toHaveLength(2)
   expect(result.problems.every((problem) => problem.uri === 'file:///active.ts')).toBe(true)
   expect(result.problems[1].message).toBe('updated')
-  expect(mockRpc.invocations).toEqual([['Editor.getProblems']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getProblems']])
 })
 
 test('refreshes workspace diagnostics without changing the active uri or filter', async () => {
@@ -102,7 +102,7 @@ test('refreshes workspace diagnostics without changing the active uri or filter'
   expect(result.problems).toHaveLength(2)
   expect(result.problems[1].message).toBe('updated')
   expect(result.message).toBe('Some problems have been detected in the workspace.')
-  expect(mockRpc.invocations).toEqual([['Editor.getProblems']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getProblems']])
 })
 
 test('refreshes diagnostics when the active uri is not set yet', async () => {
@@ -122,10 +122,10 @@ test('refreshes diagnostics when the active uri is not set yet', async () => {
   expect(result.activeUri).toBe('file:///active.ts')
   expect(result.problems).toHaveLength(2)
   expect(result.problems[1].message).toBe('updated')
-  expect(rendererRpc.invocations).toEqual([
+  expect(rendererRpc.invocations).toStrictEqual([
     ['GetActiveEditor.getActiveEditorId'],
     ['GetActiveEditor.getVisibleEditorUris'],
     ['IconTheme.getFileIcon', { name: 'active.ts' }],
   ])
-  expect(editorRpc.invocations).toEqual([['Editor.getUri', 42], ['Editor.getProblems']])
+  expect(editorRpc.invocations).toStrictEqual([['Editor.getUri', 42], ['Editor.getProblems']])
 })

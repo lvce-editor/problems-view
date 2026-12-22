@@ -52,7 +52,7 @@ test('getActions returns filter action when not small width', () => {
   const actions = getActions(state)
 
   expect(actions).toHaveLength(3)
-  expect(actions[0]).toEqual({
+  expect(actions[0]).toStrictEqual({
     badgeText: '',
     command: DomEventListenerFunctions.HandleFilterInput,
     id: 'Filter',
@@ -215,7 +215,7 @@ test('getActions returns viewAsList button when in table mode', () => {
   const actions = getActions(state)
 
   expect(actions).toHaveLength(2)
-  expect(actions[1]).toEqual({
+  expect(actions[1]).toStrictEqual({
     command: DomEventListenerFunctions.HandleViewAsList,
     icon: MaskIcon.ListTree,
     id: expect.any(String),
@@ -233,14 +233,14 @@ test('getActions returns collapseAll and viewAsTable buttons when in list mode',
   const actions = getActions(state)
 
   expect(actions).toHaveLength(3)
-  expect(actions[1]).toEqual({
+  expect(actions[1]).toStrictEqual({
     command: DomEventListenerFunctions.HandleCollapseAll,
     icon: MaskIcon.CollapseAll,
     id: expect.any(String),
     name: 'collapseAll',
     type: ActionType.Button,
   })
-  expect(actions[2]).toEqual({
+  expect(actions[2]).toStrictEqual({
     command: DomEventListenerFunctions.HandleViewAsTable,
     icon: MaskIcon.ListFlat,
     id: expect.any(String),

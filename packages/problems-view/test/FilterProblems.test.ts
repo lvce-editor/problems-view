@@ -27,7 +27,7 @@ test('filterProblems returns empty array when no problems match filter', () => {
 
   const result = filterProblems(problems, collapsedUris, filterValue)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('filterProblems returns all problems when filter is empty', () => {
@@ -366,7 +366,7 @@ test('filterProblems excludes errors and empty file groups when showErrors is fa
   const result = filterProblems(problems, [], '', false, true, true)
 
   expect(result).toHaveLength(2)
-  expect(result.map((problem) => problem.uri)).toEqual(['/path/to/warning.ts', '/path/to/warning.ts'])
+  expect(result.map((problem) => problem.uri)).toStrictEqual(['/path/to/warning.ts', '/path/to/warning.ts'])
 })
 
 test('filterProblems treats non-error and non-warning diagnostics as infos', () => {
@@ -388,6 +388,6 @@ test('filterProblems treats non-error and non-warning diagnostics as infos', () 
     },
   ]
 
-  expect(filterProblems(problems, [], '', true, true, false)).toEqual([])
+  expect(filterProblems(problems, [], '', true, true, false)).toStrictEqual([])
   expect(filterProblems(problems, [], '', true, true, true)).toHaveLength(1)
 })

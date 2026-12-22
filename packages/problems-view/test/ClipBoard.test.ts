@@ -10,7 +10,7 @@ test('writeText calls writeClipBoardText with the provided text', async () => {
   const testText = 'test clipboard text'
   await writeText(testText)
 
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', testText]])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', testText]])
 })
 
 test('writeText handles empty string', async () => {
@@ -20,5 +20,5 @@ test('writeText handles empty string', async () => {
 
   await writeText('')
 
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', '']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', '']])
 })

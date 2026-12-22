@@ -4,7 +4,6 @@ export const name = 'problems.enable-diagnostics'
 export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, Main, Panel, Settings }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/file1.js`, 'content 1')
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
   await Extension.addWebExtension(import.meta.resolve(`../fixtures/${name}`))
   await Extension.disableWorkspace('test.enable-diagnostics')

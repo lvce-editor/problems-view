@@ -19,7 +19,7 @@ test('handleContextMenu calls showContextMenu2 with correct parameters', async (
 
   await handleContextMenu(state, eventX, eventY)
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ContextMenu.show2',
       state.uid,
@@ -65,7 +65,7 @@ test('handleContextMenu works with different coordinates', async () => {
 
   await handleContextMenu(state, eventX, eventY)
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ContextMenu.show2',
       state.uid,

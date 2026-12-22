@@ -5,7 +5,7 @@ import { getMenuIds } from '../src/parts/GetMenuIds/GetMenuIds.ts'
 test('getMenuIds returns array with ProblemsFilter', () => {
   const result: readonly number[] = getMenuIds()
 
-  expect(result).toEqual([MenuEntryId.ProblemsFilter])
+  expect(result).toStrictEqual([MenuEntryId.ProblemsFilter])
 })
 
 test('getMenuIds returns non-empty array', () => {

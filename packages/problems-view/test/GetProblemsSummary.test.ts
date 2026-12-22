@@ -7,14 +7,14 @@ test('returns an empty summary when there is no active editor', async () => {
     'GetActiveEditor.getActiveEditorId': () => -1,
   })
   using editorRpc = EditorWorker.registerMockRpc({})
-  await expect(getProblemsSummary()).resolves.toEqual({
+  await expect(getProblemsSummary()).resolves.toStrictEqual({
     errorCount: 0,
     hasEditor: false,
     problemCount: 0,
     warningCount: 0,
   })
-  expect(rendererRpc.invocations).toEqual([['GetActiveEditor.getActiveEditorId']])
-  expect(editorRpc.invocations).toEqual([])
+  expect(rendererRpc.invocations).toStrictEqual([['GetActiveEditor.getActiveEditorId']])
+  expect(editorRpc.invocations).toStrictEqual([])
 })
 
 test('returns the total problem count and active editor severity counts', async () => {
@@ -45,14 +45,14 @@ test('returns the total problem count and active editor severity counts', async 
       { ...duplicate, message: 'hidden warning', type: 'warning', uri: 'file:///hidden.ts' },
     ],
   })
-  await expect(getProblemsSummary()).resolves.toEqual({
+  await expect(getProblemsSummary()).resolves.toStrictEqual({
     errorCount: 1,
     hasEditor: true,
     problemCount: 2,
     warningCount: 1,
   })
-  expect(rendererRpc.invocations).toEqual([['GetActiveEditor.getActiveEditorId'], ['GetActiveEditor.getVisibleEditorUris']])
-  expect(editorRpc.invocations).toEqual([['Editor.getProblems'], ['Editor.getDiagnostics', 7]])
+  expect(rendererRpc.invocations).toStrictEqual([['GetActiveEditor.getActiveEditorId'], ['GetActiveEditor.getVisibleEditorUris']])
+  expect(editorRpc.invocations).toStrictEqual([['Editor.getProblems'], ['Editor.getDiagnostics', 7]])
 })
 
 test('returns the total problem count when the active editor was disposed', async () => {
@@ -75,14 +75,14 @@ test('returns the total problem count when the active editor was disposed', asyn
     },
     'Editor.getProblems': () => [problem],
   })
-  await expect(getProblemsSummary()).resolves.toEqual({
+  await expect(getProblemsSummary()).resolves.toStrictEqual({
     errorCount: 0,
     hasEditor: true,
     problemCount: 1,
     warningCount: 0,
   })
-  expect(rendererRpc.invocations).toEqual([['GetActiveEditor.getActiveEditorId'], ['GetActiveEditor.getVisibleEditorUris']])
-  expect(editorRpc.invocations).toEqual([['Editor.getProblems'], ['Editor.getDiagnostics', 7]])
+  expect(rendererRpc.invocations).toStrictEqual([['GetActiveEditor.getActiveEditorId'], ['GetActiveEditor.getVisibleEditorUris']])
+  expect(editorRpc.invocations).toStrictEqual([['Editor.getProblems'], ['Editor.getDiagnostics', 7]])
 })
 
 test('includes the active uri supplied by the editor-change event', async () => {
@@ -104,14 +104,14 @@ test('includes the active uri supplied by the editor-change event', async () => 
     'Editor.getProblems': () => [diagnostic],
   })
 
-  await expect(getProblemsSummary('file:///active.ts')).resolves.toEqual({
+  await expect(getProblemsSummary('file:///active.ts')).resolves.toStrictEqual({
     errorCount: 1,
     hasEditor: true,
     problemCount: 1,
     warningCount: 0,
   })
-  expect(rendererRpc.invocations).toEqual([['GetActiveEditor.getActiveEditorId'], ['GetActiveEditor.getVisibleEditorUris']])
-  expect(editorRpc.invocations).toEqual([['Editor.getProblems'], ['Editor.getDiagnostics', 7]])
+  expect(rendererRpc.invocations).toStrictEqual([['GetActiveEditor.getActiveEditorId'], ['GetActiveEditor.getVisibleEditorUris']])
+  expect(editorRpc.invocations).toStrictEqual([['Editor.getProblems'], ['Editor.getDiagnostics', 7]])
 })
 
 test('does not include hidden active diagnostics in the visible problem count', async () => {
@@ -133,14 +133,14 @@ test('does not include hidden active diagnostics in the visible problem count', 
     'Editor.getProblems': () => [{ ...hiddenDiagnostic, message: 'visible error', uri: 'file:///visible.ts' }, hiddenDiagnostic],
   })
 
-  await expect(getProblemsSummary()).resolves.toEqual({
+  await expect(getProblemsSummary()).resolves.toStrictEqual({
     errorCount: 1,
     hasEditor: true,
     problemCount: 1,
     warningCount: 0,
   })
-  expect(rendererRpc.invocations).toEqual([['GetActiveEditor.getActiveEditorId'], ['GetActiveEditor.getVisibleEditorUris']])
-  expect(editorRpc.invocations).toEqual([['Editor.getProblems'], ['Editor.getDiagnostics', 7]])
+  expect(rendererRpc.invocations).toStrictEqual([['GetActiveEditor.getActiveEditorId'], ['GetActiveEditor.getVisibleEditorUris']])
+  expect(editorRpc.invocations).toStrictEqual([['Editor.getProblems'], ['Editor.getDiagnostics', 7]])
 })
 
 test('keeps legacy problem counts when the visible editor rpc is unavailable', async () => {
@@ -165,14 +165,16 @@ test('keeps legacy problem counts when the visible editor rpc is unavailable', a
     'Editor.getUri': () => 'file:///active.ts',
   })
 
-  await expect(getProblemsSummary()).resolves.toEqual({
+  await expect(getProblemsSummary()).resolves.toStrictEqual({
     errorCount: 1,
     hasEditor: true,
     problemCount: 2,
     warningCount: 0,
   })
   expect(rendererRpc.invocations).toHaveLength(2)
-  expect(rendererRpc.invocations).toEqual(expect.arrayContaining([['GetActiveEditor.getActiveEditorId'], ['GetActiveEditor.getVisibleEditorUris']]))
+  expect(rendererRpc.invocations).toStrictEqual(
+    expect.arrayContaining([['GetActiveEditor.getActiveEditorId'], ['GetActiveEditor.getVisibleEditorUris']]),
+  )
   expect(editorRpc.invocations).toHaveLength(2)
-  expect(editorRpc.invocations).toEqual(expect.arrayContaining([['Editor.getProblems'], ['Editor.getDiagnostics', 7]]))
+  expect(editorRpc.invocations).toStrictEqual(expect.arrayContaining([['Editor.getProblems'], ['Editor.getDiagnostics', 7]]))
 })

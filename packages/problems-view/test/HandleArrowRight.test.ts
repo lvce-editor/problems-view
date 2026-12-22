@@ -43,7 +43,7 @@ test('handleArrowRight does not change focus if problem is not collapsed', () =>
   const state: ProblemsState = { ...createDefaultState(), collapsedUris: [], focusedIndex: 1, problems }
   const newState: ProblemsState = handleArrowRight(state)
   expect(newState.focusedIndex).toBe(1)
-  expect(newState.collapsedUris).toEqual([])
+  expect(newState.collapsedUris).toStrictEqual([])
 })
 
 test('handleArrowRight removes uri from collapsedUris if present', () => {
@@ -55,7 +55,7 @@ test('handleArrowRight removes uri from collapsedUris if present', () => {
   const state: ProblemsState = { ...createDefaultState(), collapsedUris: ['a', 'b', 'c'], focusedIndex: 1, problems }
   const newState: ProblemsState = handleArrowRight(state)
   expect(newState.focusedIndex).toBe(1)
-  expect(newState.collapsedUris).toEqual(['a', 'c'])
+  expect(newState.collapsedUris).toStrictEqual(['a', 'c'])
 })
 
 test('handleArrowRight removes duplicate collapsed uris from legacy state', () => {
@@ -64,5 +64,5 @@ test('handleArrowRight removes duplicate collapsed uris from legacy state', () =
 
   const newState = handleArrowRight(state)
 
-  expect(newState.collapsedUris).toEqual(['a'])
+  expect(newState.collapsedUris).toStrictEqual(['a'])
 })

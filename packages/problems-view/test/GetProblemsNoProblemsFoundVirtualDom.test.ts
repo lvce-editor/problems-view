@@ -17,7 +17,7 @@ test('getProblemsNoProblemsFoundVirtualDom with empty filterValue', () => {
       type: VirtualDomElements.Text,
     },
   ]
-  expect(dom).toEqual(expectedArray)
+  expect(dom).toStrictEqual(expectedArray)
 })
 
 test.todo('getProblemsNoProblemsFoundVirtualDom with non-empty filterValue')

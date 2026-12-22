@@ -62,5 +62,5 @@ test('getProblemsTableHeaderVirtualDom returns correct dom structure', () => {
       type: VirtualDomElements.Text,
     },
   ]
-  expect(dom).toEqual(expectedArray)
+  expect(dom).toStrictEqual(expectedArray)
 })

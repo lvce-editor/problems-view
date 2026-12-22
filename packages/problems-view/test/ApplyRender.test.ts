@@ -9,7 +9,7 @@ test('applyRender with empty diff result', () => {
 
   const result = applyRender(oldState, newState, diffResult)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('applyRender with single diff result', () => {

@@ -17,7 +17,7 @@ test('saveState should extract viewMode, filterValue, and collapsedUris from Pro
 
   const result: SavedState = saveState(state)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     collapsedUris: ['file:///test1.ts', 'file:///test2.ts'],
     filterValue: 'test filter',
     viewMode: ProblemsViewMode.List,
@@ -34,7 +34,7 @@ test('saveState should handle empty state values', () => {
 
   const result: SavedState = saveState(state)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     collapsedUris: [],
     filterValue: '',
     viewMode: ProblemsViewMode.None,
@@ -68,7 +68,7 @@ test('saveState should preserve all other state properties but only return the r
 
   // Should only contain the three required properties
   expect(Object.keys(result)).toHaveLength(3)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     collapsedUris: ['file:///collapsed1.ts', 'file:///collapsed2.ts', 'file:///collapsed3.ts'],
     filterValue: 'complex filter',
     viewMode: ProblemsViewMode.Table,

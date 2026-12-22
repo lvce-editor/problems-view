@@ -20,7 +20,7 @@ test.each(['file:///workspace', 'file:///C:/workspace', 'file:///workspace%20wit
 
     expect(result.workspaceUri).toBe(workspaceUri)
     expect(rendererRpc.invocations).toContainEqual(['Workspace.getUri'])
-    expect(editorRpc.invocations).toEqual([['Editor.getUri', 1], ['Editor.getProblems']])
+    expect(editorRpc.invocations).toStrictEqual([['Editor.getUri', 1], ['Editor.getProblems']])
   },
 )
 
@@ -42,5 +42,5 @@ test('loadContent preserves the workspace URI when loading diagnostics fails', a
   expect(result.workspaceUri).toBe('memfs:///workspace')
   expect(result.message).toBe('Error: Failed to get problems')
   expect(rendererRpc.invocations).toContainEqual(['Workspace.getUri'])
-  expect(editorRpc.invocations).toEqual([['Editor.getUri', 1], ['Editor.getProblems']])
+  expect(editorRpc.invocations).toStrictEqual([['Editor.getUri', 1], ['Editor.getProblems']])
 })

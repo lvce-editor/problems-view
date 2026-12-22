@@ -1,10 +1,15 @@
 import * as ViewletRegistry from '@lvce-editor/viewlet-registry'
+import { clearFilter } from '../ClearFilter/ClearFilter.ts'
 import { collapseAll } from '../CollapseAll/CollapseAll.ts'
 import * as CopyMessage from '../CopyMessage/CopyMessage.ts'
 import * as Create from '../Create/Create.ts'
 import * as Diff2 from '../Diff2/Diff2.ts'
 import * as Dispose from '../Dispose/Dispose.ts'
+import { focusFirst } from '../FocusFirst/FocusFirst.ts'
 import * as FocusIndex from '../FocusIndex/FocusIndex.ts'
+import { focusLast } from '../FocusLast/FocusLast.ts'
+import { focusNext } from '../FocusNext/FocusNext.ts'
+import { focusPrevious } from '../FocusPrevious/FocusPrevious.ts'
 import { getComponentDom } from '../GetComponentDom/GetComponentDom.ts'
 import { getComponentState } from '../GetComponentState/GetComponentState.ts'
 import * as GetKeyBindings from '../GetKeyBindings/GetKeyBindings.ts'
@@ -50,12 +55,17 @@ const handleDirectMessagePort = (port: MessagePort, setAsRendererProcess = true)
 const getComponentDomForUid = (uid: number): ReturnType<typeof getComponentDom> => getComponentDom(WrapCommand.get(uid).newState)
 
 export const commandMap = {
+  'Problems.clearFilter': WrapCommand.wrapCommand(clearFilter),
   'Problems.collapseAll': WrapCommand.wrapCommand(collapseAll),
   'Problems.copyMessage': WrapCommand.wrapCommand(CopyMessage.copyMessage),
   'Problems.create': Create.create,
   'Problems.diff2': Diff2.diff2,
   'Problems.dispose': Dispose.dispose,
+  'Problems.focusFirst': WrapCommand.wrapCommand(focusFirst),
   'Problems.focusIndex': WrapCommand.wrapCommand(FocusIndex.focusIndex),
+  'Problems.focusLast': WrapCommand.wrapCommand(focusLast),
+  'Problems.focusNext': WrapCommand.wrapCommand(focusNext),
+  'Problems.focusPrevious': WrapCommand.wrapCommand(focusPrevious),
   'Problems.getCommandIds': getCommandIds,
   'Problems.getComponentDom': getComponentDomForUid,
   'Problems.getComponentState': getComponentState,

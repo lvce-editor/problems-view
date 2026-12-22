@@ -20,8 +20,8 @@ test('returns diagnostics for the requested editor', async () => {
     'Editor.getDiagnostics': () => diagnostics,
   })
 
-  await expect(getActiveDiagnostics(7)).resolves.toEqual(diagnostics)
-  expect(editorRpc.invocations).toEqual([['Editor.getDiagnostics', 7]])
+  await expect(getActiveDiagnostics(7)).resolves.toStrictEqual(diagnostics)
+  expect(editorRpc.invocations).toStrictEqual([['Editor.getDiagnostics', 7]])
 })
 
 test('returns an empty array when the editor has no diagnostics', async () => {
@@ -29,8 +29,8 @@ test('returns an empty array when the editor has no diagnostics', async () => {
     'Editor.getDiagnostics': () => [],
   })
 
-  await expect(getActiveDiagnostics(0)).resolves.toEqual([])
-  expect(editorRpc.invocations).toEqual([['Editor.getDiagnostics', 0]])
+  await expect(getActiveDiagnostics(0)).resolves.toStrictEqual([])
+  expect(editorRpc.invocations).toStrictEqual([['Editor.getDiagnostics', 0]])
 })
 
 test('returns an empty array when retrieving diagnostics fails', async () => {
@@ -40,6 +40,6 @@ test('returns an empty array when retrieving diagnostics fails', async () => {
     },
   })
 
-  await expect(getActiveDiagnostics(7)).resolves.toEqual([])
-  expect(editorRpc.invocations).toEqual([['Editor.getDiagnostics', 7]])
+  await expect(getActiveDiagnostics(7)).resolves.toStrictEqual([])
+  expect(editorRpc.invocations).toStrictEqual([['Editor.getDiagnostics', 7]])
 })

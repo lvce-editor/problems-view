@@ -14,7 +14,7 @@ test.each([-2, -1, 0, 1])('copyMessage should do nothing for an empty problems l
   const result = await copyMessage(state)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test.each([-2, -1, 1, 100])('copyMessage should do nothing for a missing problem with focusedIndex %i', async (focusedIndex) => {
@@ -41,7 +41,7 @@ test.each([-2, -1, 1, 100])('copyMessage should do nothing for a missing problem
   const result = await copyMessage(state)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('copyMessage should copy the focused problem message to clipboard', async () => {
@@ -69,7 +69,7 @@ test('copyMessage should copy the focused problem message to clipboard', async (
 
   const result = await copyMessage(state)
 
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', 'Test error message']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', 'Test error message']])
   expect(result).toBe(state)
 })
 
@@ -114,6 +114,6 @@ test('copyMessage should copy message from different problem index', async () =>
 
   const result = await copyMessage(state)
 
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', 'Second error message']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', 'Second error message']])
   expect(result).toBe(state)
 })

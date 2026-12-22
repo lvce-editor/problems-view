@@ -24,7 +24,7 @@ test.each([1, 2, 3])('divider %i resizes only adjacent columns from the pointer 
   expect(getTableColumnWidths(final.width, final.columnWidths)[0]).toBe(30)
   expect(final.columnWidths.reduce((sum, value) => sum + value, 0)).toBeCloseTo(1)
   expect(isEqual(state, final)).toBe(false)
-  expect(state.columnWidths).toEqual([0.2, 0.4, 0.3, 0.1])
+  expect(state.columnWidths).toStrictEqual([0.2, 0.4, 0.3, 0.1])
 })
 
 test.each([-10_000, 10_000])('dragging beyond the table keeps adjacent columns at their minimum width (%i)', (clientX) => {
@@ -58,8 +58,8 @@ test('handles a narrow or hidden panel without negative widths', () => {
 })
 
 test('keeps the severity column fixed and scales the other columns with the panel', () => {
-  expect(getTableColumnWidths(530, [0.2, 0.4, 0.3, 0.1])).toEqual([30, 100, 200, 150, 50])
-  expect(getTableColumnWidths(0, [0.2, 0.4, 0.3, 0.1])).toEqual([30, 0, 0, 0, 0])
+  expect(getTableColumnWidths(530, [0.2, 0.4, 0.3, 0.1])).toStrictEqual([30, 100, 200, 150, 50])
+  expect(getTableColumnWidths(0, [0.2, 0.4, 0.3, 0.1])).toStrictEqual([30, 0, 0, 0, 0])
 })
 
 test('uses the measured table width when a layout notification has not arrived yet', () => {

@@ -5,7 +5,7 @@ import { getChevronDownVirtualDom, getChevronRightVirtualDom } from '../src/part
 
 test('getChevronDownVirtualDom returns correct dom structure', () => {
   const dom = getChevronDownVirtualDom('extra')
-  expect(dom).toEqual({
+  expect(dom).toStrictEqual({
     childCount: 0,
     className: `${ClassNames.Chevron} MaskIconChevronDown extra`,
     type: VirtualDomElements.Div,
@@ -14,7 +14,7 @@ test('getChevronDownVirtualDom returns correct dom structure', () => {
 
 test('getChevronRightVirtualDom returns correct dom structure', () => {
   const dom = getChevronRightVirtualDom('extra')
-  expect(dom).toEqual({
+  expect(dom).toStrictEqual({
     childCount: 0,
     className: `${ClassNames.Chevron} MaskIconChevronRight extra`,
     type: VirtualDomElements.Div,

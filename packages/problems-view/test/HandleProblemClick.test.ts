@@ -39,7 +39,7 @@ test('reveals and highlights the clicked problem without focusing the editor', a
   const result = await handleProblemClick(state, 50, 11)
 
   expect(result.focusedIndex).toBe(0)
-  expect(rendererRpc.invocations).toEqual([
+  expect(rendererRpc.invocations).toStrictEqual([
     [
       'Main.openUri',
       { initialCursorPosition: { columnIndex: 7, highlightProblem: true, rowIndex: 4 }, shouldFocus: false, uri: 'file:///workspace/test.ts' },
@@ -78,11 +78,11 @@ test('does not open a file when clicking a problem group', async () => {
   const result = await handleProblemClick(state, 50, 11)
 
   expect(result.focusedIndex).toBe(0)
-  expect(result.collapsedUris).toEqual(['file:///workspace/test.ts'])
+  expect(result.collapsedUris).toStrictEqual(['file:///workspace/test.ts'])
   const expanded = await handleProblemClick(result, 50, 11)
-  expect(expanded.collapsedUris).toEqual([])
+  expect(expanded.collapsedUris).toStrictEqual([])
   expect(expanded.focusedIndex).toBe(0)
-  expect(rendererRpc.invocations).toEqual([])
+  expect(rendererRpc.invocations).toStrictEqual([])
 })
 
 test('opens a related diagnostic target', async () => {
@@ -116,7 +116,7 @@ test('opens a related diagnostic target', async () => {
 
   await handleProblemClick(state, 50, 11)
 
-  expect(rendererRpc.invocations).toEqual([
+  expect(rendererRpc.invocations).toStrictEqual([
     [
       'Main.openUri',
       { initialCursorPosition: { columnIndex: 2, highlightProblem: true, rowIndex: 1 }, shouldFocus: false, uri: 'file:///workspace/types.ts' },
@@ -156,12 +156,12 @@ test('clicking a file group collapses and expands its diagnostics', async () => 
   }
 
   const collapsed = await handleProblemClick(state, 50, 11)
-  expect(collapsed.collapsedUris).toEqual([group.uri])
+  expect(collapsed.collapsedUris).toStrictEqual([group.uri])
   expect(getVisibleProblems(collapsed.problems, {}, collapsed.collapsedUris, 0, '', 0, Infinity, collapsed.viewMode)).toHaveLength(1)
   expect(collapsed.maxLineY).toBe(1)
 
   const expanded = await handleProblemClick(collapsed, 50, 11)
-  expect(expanded.collapsedUris).toEqual([])
+  expect(expanded.collapsedUris).toStrictEqual([])
   expect(getVisibleProblems(expanded.problems, {}, expanded.collapsedUris, 0, '', 0, Infinity, expanded.viewMode)).toHaveLength(2)
   expect(expanded.maxLineY).toBe(2)
 })

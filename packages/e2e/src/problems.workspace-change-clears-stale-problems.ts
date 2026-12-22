@@ -11,7 +11,6 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
     { content: 'old workspace', uri: oldFile },
     { content: 'new workspace', uri: `${newWorkspace}/file.txt` },
   ])
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', oldWorkspace)
   await Extension.addWebExtension(import.meta.resolve(`../fixtures/problems.one-problem`))
   await Main.openUri(oldFile)
@@ -21,7 +20,6 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   const problemsView = Locator('.Viewlet.Problems')
   await expect(problems).toHaveCount(2)
 
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', newWorkspace)
 
   await expect(problemsView).toHaveText('No problems have been detected in the workspace.')

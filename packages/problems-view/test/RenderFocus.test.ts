@@ -9,7 +9,7 @@ test('focuses the selected row when the focused index changes', () => {
   const oldState = createDefaultState()
   const newState = { ...oldState, focusedIndex: 1 }
   expect(diff(oldState, newState)).toContain(RenderFocus)
-  expect(renderFocus(oldState, newState)).toEqual([ViewletCommand.FocusSelector, 0, '.ProblemSelected'])
+  expect(renderFocus(oldState, newState)).toStrictEqual([ViewletCommand.FocusSelector, 0, '.ProblemSelected'])
 })
 
 test('does not steal focus on blur or background updates', () => {
