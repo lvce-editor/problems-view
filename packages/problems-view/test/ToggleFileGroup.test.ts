@@ -7,7 +7,7 @@ test('toggleFileGroup collapses an expanded file group', () => {
 
   const result = toggleFileGroup(state, 'file:///file.ts')
 
-  expect(result.collapsedUris).toEqual(['file:///file.ts'])
+  expect(result.collapsedUris).toStrictEqual(['file:///file.ts'])
 })
 
 test('toggleFileGroup expands a collapsed file group', () => {
@@ -18,5 +18,5 @@ test('toggleFileGroup expands a collapsed file group', () => {
 
   const result = toggleFileGroup(state, 'file:///file.ts')
 
-  expect(result.collapsedUris).toEqual(['file:///other.ts'])
+  expect(result.collapsedUris).toStrictEqual(['file:///other.ts'])
 })

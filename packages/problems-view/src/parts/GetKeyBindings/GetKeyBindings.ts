@@ -35,11 +35,6 @@ export const getKeyBindings = (): readonly KeyBinding[] => {
       when: WhenExpression.FocusProblems,
     },
     {
-      command: 'Problems.selectCurrent',
-      key: KeyCode.Space,
-      when: WhenExpression.FocusProblems,
-    },
-    {
       command: 'Problems.focusFirst',
       key: KeyCode.Home,
       when: WhenExpression.FocusProblems,

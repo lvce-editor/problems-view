@@ -2,19 +2,19 @@ import { expect, test } from '@jest/globals'
 import { getDiagnosticActions } from '../src/parts/GetDiagnosticActions/GetDiagnosticActions.ts'
 
 test('returns valid actions', () => {
-  expect(getDiagnosticActions([{ args: ['a', 1], command: 'xyz.fix', label: 'Fix Problem' }])).toEqual([
+  expect(getDiagnosticActions([{ args: ['a', 1], command: 'xyz.fix', label: 'Fix Problem' }])).toStrictEqual([
     { args: ['a', 1], command: 'xyz.fix', label: 'Fix Problem' },
   ])
 })
 
 test('defaults missing args to an empty array', () => {
-  expect(getDiagnosticActions([{ command: 'xyz.fix', label: 'Fix Problem' }])).toEqual([{ args: [], command: 'xyz.fix', label: 'Fix Problem' }])
+  expect(getDiagnosticActions([{ command: 'xyz.fix', label: 'Fix Problem' }])).toStrictEqual([{ args: [], command: 'xyz.fix', label: 'Fix Problem' }])
 })
 
 test.each([undefined, null, 'Fix Problem', 42, true, { command: 'xyz.fix', label: 'Fix Problem' }])(
   'ignores non-array actions %p',
   (actions: unknown) => {
-    expect(getDiagnosticActions(actions)).toEqual([])
+    expect(getDiagnosticActions(actions)).toStrictEqual([])
   },
 )
 
@@ -35,11 +35,11 @@ test.each([
   { args: 'a', command: 'xyz.fix', label: 'Fix Problem' },
   { args: null, command: 'xyz.fix', label: 'Fix Problem' },
 ])('ignores invalid action %p', (action: unknown) => {
-  expect(getDiagnosticActions([action])).toEqual([])
+  expect(getDiagnosticActions([action])).toStrictEqual([])
 })
 
 test('keeps valid actions next to invalid ones', () => {
-  expect(getDiagnosticActions([null, { label: null }, { command: 'xyz.fix', label: 'Fix Problem' }])).toEqual([
+  expect(getDiagnosticActions([null, { label: null }, { command: 'xyz.fix', label: 'Fix Problem' }])).toStrictEqual([
     { args: [], command: 'xyz.fix', label: 'Fix Problem' },
   ])
 })

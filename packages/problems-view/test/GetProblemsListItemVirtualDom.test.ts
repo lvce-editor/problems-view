@@ -95,7 +95,7 @@ test('getProblemVirtualDom returns correct dom for Expanded', () => {
       type: 12,
     },
   ]
-  expect(dom).toEqual(expectedDom)
+  expect(dom).toStrictEqual(expectedDom)
 })
 
 test('getProblemVirtualDom returns correct dom for Collapsed', () => {
@@ -167,7 +167,7 @@ test('getProblemVirtualDom returns correct dom for Collapsed', () => {
       type: 12,
     },
   ]
-  expect(dom).toEqual(expectedDom)
+  expect(dom).toStrictEqual(expectedDom)
 })
 
 test('getProblemVirtualDom does not render an empty file icon', () => {
@@ -242,7 +242,7 @@ test('getProblemVirtualDom returns correct dom for Item without filter highlight
       type: 12,
     },
   ]
-  expect(dom).toEqual(expectedDom)
+  expect(dom).toStrictEqual(expectedDom)
 })
 
 test('getProblemVirtualDom displays zero-based diagnostic indexes as one-based coordinates', () => {
@@ -258,7 +258,7 @@ test('getProblemVirtualDom displays zero-based diagnostic indexes as one-based c
     rowIndex: 0,
   }
   const dom = getProblemVirtualDom(problem)
-  expect(dom.at(-1)).toEqual({
+  expect(dom.at(-1)).toStrictEqual({
     childCount: 0,
     text: '[Ln 1, Col 1]',
     type: VirtualDomElements.Text,
@@ -336,7 +336,7 @@ test('getProblemVirtualDom returns correct dom for Item with filter highlight', 
       type: 12,
     },
   ]
-  expect(dom).toEqual(expectedDom)
+  expect(dom).toStrictEqual(expectedDom)
 })
 
 test('getProblemVirtualDom leaves message unchanged when filter matches source', () => {
@@ -353,7 +353,7 @@ test('getProblemVirtualDom leaves message unchanged when filter matches source',
   }
   const dom = getProblemVirtualDom(problem)
   const labelIndex = dom.findIndex((node) => node.className === ClassNames.ProblemLabel)
-  expect(dom.slice(labelIndex, labelIndex + 2)).toEqual([
+  expect(dom.slice(labelIndex, labelIndex + 2)).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.ProblemLabel,
@@ -383,7 +383,7 @@ test('getProblemVirtualDom renders diagnostic actions as buttons', () => {
   }
   const dom = getProblemVirtualDom(problem)
   expect(dom[0].childCount).toBe(4)
-  expect(dom.slice(-5)).toEqual([
+  expect(dom.slice(-5)).toStrictEqual([
     { childCount: 2, className: ClassNames.ProblemActions, type: VirtualDomElements.Span },
     {
       childCount: 1,

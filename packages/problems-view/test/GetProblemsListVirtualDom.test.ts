@@ -11,7 +11,7 @@ test('getProblemsListVirtualDom with empty problems array', () => {
   const result = getProblemsListVirtualDom(problems)
 
   expect(result).toHaveLength(1)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     ariaLabel: 'Problems Tree',
     childCount: 0,
     className: ClassNames.ProblemsList,
@@ -50,7 +50,7 @@ test('getProblemsListVirtualDom with single problem', () => {
   const result = getProblemsListVirtualDom(problems)
 
   expect(result).toHaveLength(10) // 1 container + 9 problem items
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     ariaLabel: 'Problems Tree',
     childCount: 1,
     className: ClassNames.ProblemsList,
@@ -113,7 +113,7 @@ test('getProblemsListVirtualDom with multiple problems', () => {
   const result = getProblemsListVirtualDom(problems)
 
   expect(result).toHaveLength(19) // 1 container + 9 items for problem1 + 9 items for problem2
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     ariaLabel: 'Problems Tree',
     childCount: 2,
     className: ClassNames.ProblemsList,

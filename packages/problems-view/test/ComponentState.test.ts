@@ -20,13 +20,13 @@ test('gets the current worker state instead of the last rendered state', () => {
   const newState = { ...oldState, filterValue: 'current filter' }
   ProblemsStates.set(uid, oldState, newState)
 
-  expect(commandMap['Problems.getComponentState'](uid)).toEqual(newState)
+  expect(commandMap['Problems.getComponentState'](uid)).toStrictEqual(newState)
 })
 
 test('gets the current virtual DOM from the component state', () => {
   const dom = commandMap['Problems.getComponentDom'](uid)
 
-  expect(dom).toEqual(expect.arrayContaining([expect.objectContaining({ className: 'Viewlet Problems' })]))
+  expect(dom).toStrictEqual(expect.arrayContaining([expect.objectContaining({ className: 'Viewlet Problems' })]))
 })
 
 test('gets the populated virtual DOM from the component state', () => {
@@ -38,7 +38,7 @@ test('gets the populated virtual DOM from the component state', () => {
 
   const dom = commandMap['Problems.getComponentDom'](uid)
 
-  expect(dom).toEqual(expect.arrayContaining([expect.objectContaining({ className: 'ProblemsList' })]))
+  expect(dom).toStrictEqual(expect.arrayContaining([expect.objectContaining({ className: 'ProblemsList' })]))
 })
 
 test('sets the full component state and renders the changed filter', async () => {
@@ -48,7 +48,7 @@ test('sets the full component state and renders the changed filter', async () =>
   await commandMap['Problems.setComponentState'](uid, newState)
 
   expect(ProblemsStates.get(uid)).toMatchObject({ newState, oldState })
-  expect(commandMap['Problems.getComponentState'](uid)).toEqual(newState)
+  expect(commandMap['Problems.getComponentState'](uid)).toStrictEqual(newState)
   const commands = await render2(uid, diff2(uid))
   expect(commands).toContainEqual(['Viewlet.setValueByName', uid, 'ProblemsInput', 'live filter'])
 })
@@ -58,7 +58,7 @@ test.each([null, [], 'invalid', 1])('rejects invalid component state %p without 
 
   await expect(commandMap['Problems.setComponentState'](uid, value)).rejects.toThrow('Problems state must be an object')
 
-  expect(ProblemsStates.get(uid)).toEqual(before)
+  expect(ProblemsStates.get(uid)).toStrictEqual(before)
 })
 
 test('rejects a changed uid without changing state', async () => {
@@ -66,5 +66,5 @@ test('rejects a changed uid without changing state', async () => {
 
   await expect(commandMap['Problems.setComponentState'](uid, { ...before.newState, uid: 43 })).rejects.toThrow('Problems state uid must remain 42')
 
-  expect(ProblemsStates.get(uid)).toEqual(before)
+  expect(ProblemsStates.get(uid)).toStrictEqual(before)
 })

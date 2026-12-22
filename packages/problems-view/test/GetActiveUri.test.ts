@@ -10,8 +10,8 @@ test('returns the active editor uri', async () => {
     'Editor.getUri': () => 'file:///active.ts',
   })
   await expect(getActiveUri()).resolves.toBe('file:///active.ts')
-  expect(rendererRpc.invocations).toEqual([['GetActiveEditor.getActiveEditorId']])
-  expect(editorRpc.invocations).toEqual([['Editor.getUri', 42]])
+  expect(rendererRpc.invocations).toStrictEqual([['GetActiveEditor.getActiveEditorId']])
+  expect(editorRpc.invocations).toStrictEqual([['Editor.getUri', 42]])
 })
 
 test('returns an empty uri when there is no active editor', async () => {
@@ -22,8 +22,8 @@ test('returns an empty uri when there is no active editor', async () => {
     'Editor.getUri': () => 'file:///stale.ts',
   })
   await expect(getActiveUri()).resolves.toBe('')
-  expect(rendererRpc.invocations).toEqual([['GetActiveEditor.getActiveEditorId']])
-  expect(editorRpc.invocations).toEqual([])
+  expect(rendererRpc.invocations).toStrictEqual([['GetActiveEditor.getActiveEditorId']])
+  expect(editorRpc.invocations).toStrictEqual([])
 })
 
 test('returns an empty uri when the active editor was disposed', async () => {
@@ -36,6 +36,6 @@ test('returns an empty uri when the active editor was disposed', async () => {
     },
   })
   await expect(getActiveUri()).resolves.toBe('')
-  expect(rendererRpc.invocations).toEqual([['GetActiveEditor.getActiveEditorId']])
-  expect(editorRpc.invocations).toEqual([['Editor.getUri', 42]])
+  expect(rendererRpc.invocations).toStrictEqual([['GetActiveEditor.getActiveEditorId']])
+  expect(editorRpc.invocations).toStrictEqual([['Editor.getUri', 42]])
 })

@@ -12,7 +12,7 @@ test('getProblemsTableVirtualDom returns correct dom structure with empty proble
   const problems: readonly VisibleProblem[] = []
   const dom = getProblemsTableVirtualDom(problems)
 
-  expect(dom[0]).toEqual({
+  expect(dom[0]).toStrictEqual({
     childCount: 6,
     className: ClassNames.ProblemsTable,
     type: VirtualDomElements.Div,
@@ -22,8 +22,8 @@ test('getProblemsTableVirtualDom returns correct dom structure with empty proble
   const bodyDom = getProblemsTableBodyVirtualDom(problems)
 
   expect(dom.length).toBe(1 + headerDom.length + bodyDom.length + 4)
-  expect(dom.slice(1, 1 + headerDom.length)).toEqual(headerDom)
-  expect(dom.slice(1 + headerDom.length)).toEqual([...bodyDom, ...getTableDividersVirtualDom()])
+  expect(dom.slice(1, 1 + headerDom.length)).toStrictEqual(headerDom)
+  expect(dom.slice(1 + headerDom.length)).toStrictEqual([...bodyDom, ...getTableDividersVirtualDom()])
 })
 
 test('getProblemsTableVirtualDom returns correct dom structure with problems', () => {
@@ -54,7 +54,7 @@ test('getProblemsTableVirtualDom returns correct dom structure with problems', (
   ]
   const dom = getProblemsTableVirtualDom(problems)
 
-  expect(dom[0]).toEqual({
+  expect(dom[0]).toStrictEqual({
     childCount: 6,
     className: ClassNames.ProblemsTable,
     type: VirtualDomElements.Div,
@@ -64,8 +64,8 @@ test('getProblemsTableVirtualDom returns correct dom structure with problems', (
   const bodyDom = getProblemsTableBodyVirtualDom(problems)
 
   expect(dom.length).toBe(1 + headerDom.length + bodyDom.length + 4)
-  expect(dom.slice(1, 1 + headerDom.length)).toEqual(headerDom)
-  expect(dom.slice(1 + headerDom.length)).toEqual([...bodyDom, ...getTableDividersVirtualDom()])
+  expect(dom.slice(1, 1 + headerDom.length)).toStrictEqual(headerDom)
+  expect(dom.slice(1 + headerDom.length)).toStrictEqual([...bodyDom, ...getTableDividersVirtualDom()])
 })
 
 test('getProblemsTableVirtualDom returns correct dom structure with multiple problems', () => {
@@ -119,7 +119,7 @@ test('getProblemsTableVirtualDom returns correct dom structure with multiple pro
   ]
   const dom = getProblemsTableVirtualDom(problems)
 
-  expect(dom[0]).toEqual({
+  expect(dom[0]).toStrictEqual({
     childCount: 6,
     className: ClassNames.ProblemsTable,
     type: VirtualDomElements.Div,
@@ -129,6 +129,6 @@ test('getProblemsTableVirtualDom returns correct dom structure with multiple pro
   const bodyDom = getProblemsTableBodyVirtualDom(problems)
 
   expect(dom.length).toBe(1 + headerDom.length + bodyDom.length + 4)
-  expect(dom.slice(1, 1 + headerDom.length)).toEqual(headerDom)
-  expect(dom.slice(1 + headerDom.length)).toEqual([...bodyDom, ...getTableDividersVirtualDom()])
+  expect(dom.slice(1, 1 + headerDom.length)).toStrictEqual(headerDom)
+  expect(dom.slice(1 + headerDom.length)).toStrictEqual([...bodyDom, ...getTableDividersVirtualDom()])
 })

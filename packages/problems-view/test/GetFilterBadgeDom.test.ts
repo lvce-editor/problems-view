@@ -6,14 +6,14 @@ test('getFilterBadgeDom returns empty array when badgeText is undefined', () => 
   const result = getFilterBadgeDom(undefined)
 
   expect(result).toHaveLength(0)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getFilterBadgeDom returns empty array when badgeText is empty string', () => {
   const result = getFilterBadgeDom('')
 
   expect(result).toHaveLength(0)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test.each([
@@ -24,12 +24,12 @@ test.each([
   const result = getFilterBadgeDom(value)
 
   expect(result).toHaveLength(2)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: 'FilterBadge',
     type: VirtualDomElements.Div,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 0,
     text: value2,
     type: 12,

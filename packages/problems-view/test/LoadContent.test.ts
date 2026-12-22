@@ -42,7 +42,7 @@ test('loadContent returns a new state with expected properties', async () => {
     viewMode: ProblemsViewMode.List,
   })
   expect(result).not.toBe(state)
-  expect(mockRpc.invocations).toEqual([['Editor.getUri', 1], ['Editor.getProblems']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getUri', 1], ['Editor.getProblems']])
 })
 
 test('a diagnostics refresh is not overwritten by an older initial load', async () => {
@@ -90,7 +90,7 @@ test('loadContent preserves state properties and refreshes the workspace uri', a
   expect(result.width).toBe(100)
   expect(result.height).toBe(200)
   expect(result.focusedIndex).toBe(5)
-  expect(mockRpc.invocations).toEqual([['Editor.getUri', 1], ['Editor.getProblems']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getUri', 1], ['Editor.getProblems']])
 })
 
 test('loadContent with empty savedState uses defaults', async () => {
@@ -102,8 +102,8 @@ test('loadContent with empty savedState uses defaults', async () => {
   const result = await loadContent(state, savedState)
   expect(result.viewMode).toBe(ProblemsViewMode.List)
   expect(result.filterValue).toBe('')
-  expect(result.collapsedUris).toEqual([])
-  expect(mockRpc.invocations).toEqual([['Editor.getUri', 1], ['Editor.getProblems']])
+  expect(result.collapsedUris).toStrictEqual([])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getUri', 1], ['Editor.getProblems']])
 })
 
 test.each([
@@ -114,7 +114,7 @@ test.each([
   using mockRpc = registerEditorWorker({ 'Editor.getProblems': () => [] })
   const result = await loadContent(createDefaultState(), savedState)
   expect(result).toMatchObject(savedState)
-  expect(mockRpc.invocations).toEqual([['Editor.getUri', 1], ['Editor.getProblems']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getUri', 1], ['Editor.getProblems']])
 })
 
 test('loadContent removes duplicate collapsed uris from saved state', async () => {
@@ -128,8 +128,8 @@ test('loadContent removes duplicate collapsed uris from saved state', async () =
 
   const result = await loadContent(state, savedState)
 
-  expect(result.collapsedUris).toEqual(['file:///test1.ts', 'file:///test2.ts'])
-  expect(mockRpc.invocations).toEqual([['Editor.getUri', 1], ['Editor.getProblems']])
+  expect(result.collapsedUris).toStrictEqual(['file:///test1.ts', 'file:///test2.ts'])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getUri', 1], ['Editor.getProblems']])
 })
 
 test('loadContent with savedState containing all properties', async () => {
@@ -145,7 +145,7 @@ test('loadContent with savedState containing all properties', async () => {
   const result = await loadContent(state, savedState)
   expect(result.viewMode).toBe(ProblemsViewMode.Table)
   expect(result.filterValue).toBe('error')
-  expect(result.collapsedUris).toEqual(['file:///test.ts'])
+  expect(result.collapsedUris).toStrictEqual(['file:///test.ts'])
 })
 
 test('loadContent with invalid viewMode type defaults to List', async () => {
@@ -158,7 +158,7 @@ test('loadContent with invalid viewMode type defaults to List', async () => {
   }
   const result = await loadContent(state, savedState)
   expect(result.viewMode).toBe(ProblemsViewMode.List)
-  expect(mockRpc.invocations).toEqual([['Editor.getUri', 1], ['Editor.getProblems']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getUri', 1], ['Editor.getProblems']])
 })
 
 test('loadContent with invalid filterValue type defaults to empty string', async () => {
@@ -171,7 +171,7 @@ test('loadContent with invalid filterValue type defaults to empty string', async
   }
   const result = await loadContent(state, savedState)
   expect(result.filterValue).toBe('')
-  expect(mockRpc.invocations).toEqual([['Editor.getUri', 1], ['Editor.getProblems']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getUri', 1], ['Editor.getProblems']])
 })
 
 test('loadContent with invalid collapsedUris type defaults to empty array', async () => {
@@ -183,8 +183,8 @@ test('loadContent with invalid collapsedUris type defaults to empty array', asyn
     collapsedUris: 'not an array',
   }
   const result = await loadContent(state, savedState)
-  expect(result.collapsedUris).toEqual([])
-  expect(mockRpc.invocations).toEqual([['Editor.getUri', 1], ['Editor.getProblems']])
+  expect(result.collapsedUris).toStrictEqual([])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getUri', 1], ['Editor.getProblems']])
 })
 
 test('loadContent with collapsedUris containing non-string values defaults to empty array', async () => {
@@ -196,8 +196,8 @@ test('loadContent with collapsedUris containing non-string values defaults to em
     collapsedUris: ['valid', 123, null],
   }
   const result = await loadContent(state, savedState)
-  expect(result.collapsedUris).toEqual([])
-  expect(mockRpc.invocations).toEqual([['Editor.getUri', 1], ['Editor.getProblems']])
+  expect(result.collapsedUris).toStrictEqual([])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getUri', 1], ['Editor.getProblems']])
 })
 
 test('loadContent with null savedState uses defaults', async () => {
@@ -208,8 +208,8 @@ test('loadContent with null savedState uses defaults', async () => {
   const result = await loadContent(state, null)
   expect(result.viewMode).toBe(ProblemsViewMode.List)
   expect(result.filterValue).toBe('')
-  expect(result.collapsedUris).toEqual([])
-  expect(mockRpc.invocations).toEqual([['Editor.getUri', 1], ['Editor.getProblems']])
+  expect(result.collapsedUris).toStrictEqual([])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getUri', 1], ['Editor.getProblems']])
 })
 
 test('loadContent with undefined savedState uses defaults', async () => {
@@ -220,8 +220,8 @@ test('loadContent with undefined savedState uses defaults', async () => {
   const result = await loadContent(state, undefined)
   expect(result.viewMode).toBe(ProblemsViewMode.List)
   expect(result.filterValue).toBe('')
-  expect(result.collapsedUris).toEqual([])
-  expect(mockRpc.invocations).toEqual([['Editor.getUri', 1], ['Editor.getProblems']])
+  expect(result.collapsedUris).toStrictEqual([])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getUri', 1], ['Editor.getProblems']])
 })
 
 test('loadContent handles error from GetProblems', async () => {
@@ -234,8 +234,8 @@ test('loadContent handles error from GetProblems', async () => {
   const savedState = {}
   const result = await loadContent(state, savedState)
   expect(result.message).toBe('Error: Failed to get problems')
-  expect(result.problems).toEqual([])
-  expect(mockRpc.invocations).toEqual([['Editor.getUri', 1], ['Editor.getProblems']])
+  expect(result.problems).toStrictEqual([])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getUri', 1], ['Editor.getProblems']])
 })
 
 test('loadContent with error preserves state properties', async () => {
@@ -265,9 +265,9 @@ test('loadContent with zero problems', async () => {
   const state: ProblemsState = createDefaultState()
   const savedState = {}
   const result = await loadContent(state, savedState)
-  expect(result.problems).toEqual([])
-  expect(result.filteredProblems).toEqual([])
-  expect(mockRpc.invocations).toEqual([['Editor.getUri', 1], ['Editor.getProblems']])
+  expect(result.problems).toStrictEqual([])
+  expect(result.filteredProblems).toStrictEqual([])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getUri', 1], ['Editor.getProblems']])
 })
 
 test('loadContent with one problem', async () => {
@@ -290,7 +290,7 @@ test('loadContent with one problem', async () => {
   expect(result.problems.length).toBe(2)
   expect(result.filteredProblems.length).toBe(2)
   expect(result.problems.some((p) => p.uri === 'file:///test.ts')).toBe(true)
-  expect(mockRpc.invocations).toEqual([['Editor.getUri', 1], ['Editor.getProblems']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getUri', 1], ['Editor.getProblems']])
 })
 
 test('loadContent returns problems from every open file', async () => {
@@ -333,8 +333,8 @@ test('loadContent returns problems from every open file', async () => {
   const result = await loadContent(state, savedState)
   expect(result.problems).toHaveLength(6)
   expect(result.filteredProblems).toHaveLength(6)
-  expect(new Set(result.problems.map((problem) => problem.uri))).toEqual(new Set(['file:///test1.ts', 'file:///test2.ts', 'file:///test3.ts']))
-  expect(mockRpc.invocations).toEqual([['Editor.getUri', 1], ['Editor.getProblems']])
+  expect(new Set(result.problems.map((problem) => problem.uri))).toStrictEqual(new Set(['file:///test1.ts', 'file:///test2.ts', 'file:///test3.ts']))
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getUri', 1], ['Editor.getProblems']])
 })
 
 test('loadContent sets inputSource to Script', async () => {
@@ -345,7 +345,7 @@ test('loadContent sets inputSource to Script', async () => {
   const savedState = {}
   const result = await loadContent(state, savedState)
   expect(result.inputSource).toBe(InputSource.Script)
-  expect(mockRpc.invocations).toEqual([['Editor.getUri', 1], ['Editor.getProblems']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getUri', 1], ['Editor.getProblems']])
 })
 
 test('loadContent sets listItems to empty array', async () => {
@@ -355,8 +355,8 @@ test('loadContent sets listItems to empty array', async () => {
   const state: ProblemsState = createDefaultState()
   const savedState = {}
   const result = await loadContent(state, savedState)
-  expect(result.listItems).toEqual([])
-  expect(mockRpc.invocations).toEqual([['Editor.getUri', 1], ['Editor.getProblems']])
+  expect(result.listItems).toStrictEqual([])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getUri', 1], ['Editor.getProblems']])
 })
 
 test('loadContent with viewMode None', async () => {
@@ -369,7 +369,7 @@ test('loadContent with viewMode None', async () => {
   }
   const result = await loadContent(state, savedState)
   expect(result.viewMode).toBe(ProblemsViewMode.None)
-  expect(mockRpc.invocations).toEqual([['Editor.getUri', 1], ['Editor.getProblems']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getUri', 1], ['Editor.getProblems']])
 })
 
 test('loadContent with empty filterValue', async () => {
@@ -382,7 +382,7 @@ test('loadContent with empty filterValue', async () => {
   }
   const result = await loadContent(state, savedState)
   expect(result.filterValue).toBe('')
-  expect(mockRpc.invocations).toEqual([['Editor.getUri', 1], ['Editor.getProblems']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getUri', 1], ['Editor.getProblems']])
 })
 
 test('loadContent with empty collapsedUris array', async () => {
@@ -394,8 +394,8 @@ test('loadContent with empty collapsedUris array', async () => {
     collapsedUris: [],
   }
   const result = await loadContent(state, savedState)
-  expect(result.collapsedUris).toEqual([])
-  expect(mockRpc.invocations).toEqual([['Editor.getUri', 1], ['Editor.getProblems']])
+  expect(result.collapsedUris).toStrictEqual([])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getUri', 1], ['Editor.getProblems']])
 })
 
 test('loadContent with large collapsedUris array', async () => {
@@ -408,9 +408,9 @@ test('loadContent with large collapsedUris array', async () => {
     collapsedUris,
   }
   const result = await loadContent(state, savedState)
-  expect(result.collapsedUris).toEqual(collapsedUris)
+  expect(result.collapsedUris).toStrictEqual(collapsedUris)
   expect(result.collapsedUris.length).toBe(100)
-  expect(mockRpc.invocations).toEqual([['Editor.getUri', 1], ['Editor.getProblems']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getUri', 1], ['Editor.getProblems']])
 })
 
 test('loadContent with viewMode as string number defaults to List', async () => {
@@ -423,7 +423,7 @@ test('loadContent with viewMode as string number defaults to List', async () => 
   }
   const result = await loadContent(state, savedState)
   expect(result.viewMode).toBe(ProblemsViewMode.List)
-  expect(mockRpc.invocations).toEqual([['Editor.getUri', 1], ['Editor.getProblems']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getUri', 1], ['Editor.getProblems']])
 })
 
 test('loadContent with viewMode as zero defaults to List', async () => {
@@ -436,7 +436,7 @@ test('loadContent with viewMode as zero defaults to List', async () => {
   }
   const result = await loadContent(state, savedState)
   expect(result.viewMode).toBe(ProblemsViewMode.None)
-  expect(mockRpc.invocations).toEqual([['Editor.getUri', 1], ['Editor.getProblems']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getUri', 1], ['Editor.getProblems']])
 })
 
 test('loadContent with viewMode as negative number defaults to List', async () => {
@@ -449,7 +449,7 @@ test('loadContent with viewMode as negative number defaults to List', async () =
   }
   const result = await loadContent(state, savedState)
   expect(result.viewMode).toBe(-1)
-  expect(mockRpc.invocations).toEqual([['Editor.getUri', 1], ['Editor.getProblems']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getUri', 1], ['Editor.getProblems']])
 })
 
 test('loadContent with filterValue containing special characters', async () => {
@@ -462,7 +462,7 @@ test('loadContent with filterValue containing special characters', async () => {
   }
   const result = await loadContent(state, savedState)
   expect(result.filterValue).toBe('test@#$%^&*()')
-  expect(mockRpc.invocations).toEqual([['Editor.getUri', 1], ['Editor.getProblems']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getUri', 1], ['Editor.getProblems']])
 })
 
 test('loadContent with collapsedUris containing special characters', async () => {
@@ -474,6 +474,6 @@ test('loadContent with collapsedUris containing special characters', async () =>
     collapsedUris: ['file:///test with spaces.ts', 'file:///test@special.ts'],
   }
   const result = await loadContent(state, savedState)
-  expect(result.collapsedUris).toEqual(['file:///test with spaces.ts', 'file:///test@special.ts'])
-  expect(mockRpc.invocations).toEqual([['Editor.getUri', 1], ['Editor.getProblems']])
+  expect(result.collapsedUris).toStrictEqual(['file:///test with spaces.ts', 'file:///test@special.ts'])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getUri', 1], ['Editor.getProblems']])
 })

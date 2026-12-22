@@ -13,7 +13,7 @@ test('getActionButtonVirtualDom returns correct dom for action', () => {
   }
   const result = getActionButtonVirtualDom(action)
   expect(result).toHaveLength(2)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: ClassNames.IconButton,
     name: 'collapseAll',

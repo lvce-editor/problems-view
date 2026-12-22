@@ -23,11 +23,11 @@ test('rebuilds file icons for the current problems', async () => {
 
   expect(result).not.toBe(state)
   expect(result.problems).toBe(problems)
-  expect(result.fileIconCache).toEqual({
+  expect(result.fileIconCache).toStrictEqual({
     'file:///file1.ts': '/new-theme/file1.ts.svg',
     'file:///file2.js': '/new-theme/file2.js.svg',
   })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['IconTheme.getFileIcon', { name: 'file1.ts' }],
     ['IconTheme.getFileIcon', { name: 'file2.js' }],
   ])
@@ -44,6 +44,6 @@ test('clears stale icons when there are no problems', async () => {
 
   const result = await handleIconThemeChange(state)
 
-  expect(result.fileIconCache).toEqual({})
-  expect(mockRpc.invocations).toEqual([])
+  expect(result.fileIconCache).toStrictEqual({})
+  expect(mockRpc.invocations).toStrictEqual([])
 })

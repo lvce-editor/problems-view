@@ -18,12 +18,12 @@ test('getProblemsVirtualDom returns message when problems.length === 0 && messag
   const result = getProblemsVirtualDom(viewMode, problems, filterValue, message)
 
   expect(result).toHaveLength(2)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: ClassNames.Message,
     type: VirtualDomElements.Div,
   })
-  expect(result[1]).toEqual(text(message))
+  expect(result[1]).toStrictEqual(text(message))
 })
 
 test('getProblemsVirtualDom returns no results with filter when problems.length === 0 && filterValue is truthy', () => {
@@ -34,7 +34,7 @@ test('getProblemsVirtualDom returns no results with filter when problems.length 
   const result = getProblemsVirtualDom(viewMode, problems, filterValue, message)
 
   const expectedNoResults = getNoResultsWithFilterVirtualDom()
-  expect(result).toEqual(expectedNoResults)
+  expect(result).toStrictEqual(expectedNoResults)
 })
 
 test('getProblemsVirtualDom returns table view when viewMode === ProblemsViewMode.Table', () => {
@@ -69,7 +69,7 @@ test('getProblemsVirtualDom returns table view when viewMode === ProblemsViewMod
   const result = getProblemsVirtualDom(viewMode, problems, filterValue, message)
 
   const expectedTable = GetProblemsTableVirtualDom.getProblemsTableVirtualDom(problems)
-  expect(result).toEqual(expectedTable)
+  expect(result).toStrictEqual(expectedTable)
 })
 
 test('getProblemsVirtualDom returns list view when viewMode !== ProblemsViewMode.Table', () => {
@@ -104,7 +104,7 @@ test('getProblemsVirtualDom returns list view when viewMode !== ProblemsViewMode
   const result = getProblemsVirtualDom(viewMode, problems, filterValue, message)
 
   const expectedList = GetProblemsListVirtualDom.getProblemsListVirtualDom(problems)
-  expect(result).toEqual(expectedList)
+  expect(result).toStrictEqual(expectedList)
 })
 
 test('getProblemsVirtualDom returns no problems found when problems.length === 0 && no filterValue && no message', () => {
@@ -115,5 +115,5 @@ test('getProblemsVirtualDom returns no problems found when problems.length === 0
   const result = getProblemsVirtualDom(viewMode, problems, filterValue, message)
 
   const expectedNoProblems = GetProblemsNoProblemsFoundVirtualDom.getProblemsNoProblemsFoundVirtualDom()
-  expect(result).toEqual(expectedNoProblems)
+  expect(result).toStrictEqual(expectedNoProblems)
 })

@@ -36,8 +36,8 @@ test('renders diagnostic actions in the message cell', () => {
     actions: [{ args: [], command: 'ts.installDependencies', label: 'Install Dependencies' }],
   })
   const messageIndex = dom.findIndex((node) => node.text === problem.message)
-  expect(dom[messageIndex - 1]).toEqual({ childCount: 2, className: ClassNames.ProblemsTableRowItem, type: VirtualDomElements.Div })
-  expect(dom.slice(messageIndex + 1, messageIndex + 4)).toEqual([
+  expect(dom[messageIndex - 1]).toStrictEqual({ childCount: 2, className: ClassNames.ProblemsTableRowItem, type: VirtualDomElements.Div })
+  expect(dom.slice(messageIndex + 1, messageIndex + 4)).toStrictEqual([
     { childCount: 1, className: ClassNames.ProblemActions, type: VirtualDomElements.Span },
     {
       childCount: 1,
@@ -55,6 +55,6 @@ test('renders diagnostic actions in the message cell', () => {
 test('renders the message cell without actions', () => {
   const dom = getProblemsTableRowVirtualDom(problem)
   const messageIndex = dom.findIndex((node) => node.text === problem.message)
-  expect(dom[messageIndex - 1]).toEqual({ childCount: 1, className: ClassNames.ProblemsTableRowItem, type: VirtualDomElements.Div })
+  expect(dom[messageIndex - 1]).toStrictEqual({ childCount: 1, className: ClassNames.ProblemsTableRowItem, type: VirtualDomElements.Div })
   expect(dom.some((node) => node.className === ClassNames.ProblemActions)).toBe(false)
 })

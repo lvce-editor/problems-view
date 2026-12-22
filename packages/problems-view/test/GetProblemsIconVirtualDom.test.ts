@@ -6,7 +6,7 @@ import * as ProblemType from '../src/parts/ProblemType/ProblemType.ts'
 
 test('getProblemsIconVirtualDom returns warning icon for warning type', () => {
   const result = getProblemsIconVirtualDom(ProblemType.Warning)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     childCount: 0,
     className: `${ClassNames.ProblemsIcon} ${ClassNames.ProblemsWarningIcon}`,
     type: VirtualDomElements.Div,
@@ -15,7 +15,7 @@ test('getProblemsIconVirtualDom returns warning icon for warning type', () => {
 
 test('getProblemsIconVirtualDom returns error icon for error type', () => {
   const result = getProblemsIconVirtualDom(ProblemType.Error)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     childCount: 0,
     className: `${ClassNames.ProblemsIcon} ${ClassNames.ProblemsErrorIcon}`,
     type: VirtualDomElements.Div,
@@ -24,7 +24,7 @@ test('getProblemsIconVirtualDom returns error icon for error type', () => {
 
 test('getProblemsIconVirtualDom returns error icon for other type', () => {
   const result = getProblemsIconVirtualDom(ProblemType.Other)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     childCount: 0,
     className: `${ClassNames.ProblemsIcon} ${ClassNames.ProblemsErrorIcon}`,
     type: VirtualDomElements.Div,
@@ -33,7 +33,7 @@ test('getProblemsIconVirtualDom returns error icon for other type', () => {
 
 test('getProblemsIconVirtualDom returns error icon for unknown type', () => {
   const result = getProblemsIconVirtualDom(-1)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     childCount: 0,
     className: `${ClassNames.ProblemsIcon} ${ClassNames.ProblemsErrorIcon}`,
     type: VirtualDomElements.Div,

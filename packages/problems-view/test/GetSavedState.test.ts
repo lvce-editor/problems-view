@@ -9,7 +9,7 @@ test.each([null, undefined, false, true, 0, 42, '', 'saved state', Symbol('state
   (savedState: unknown) => {
     expect(getSavedFilterValue(savedState)).toBe('')
     expect(getSavedViewMode(savedState)).toBe(ProblemsViewMode.List)
-    expect(getSavedCollapsedUris(savedState)).toEqual([])
+    expect(getSavedCollapsedUris(savedState)).toStrictEqual([])
   },
 )
 
@@ -24,7 +24,7 @@ test.each([null, undefined, false, '1', [], {}])('view mode defaults for a non-n
 test.each([null, undefined, false, 42, 'file:///test.ts', {}, ['file:///test.ts', 42]])(
   'collapsed uris default for an invalid property %p',
   (collapsedUris: unknown) => {
-    expect(getSavedCollapsedUris({ collapsedUris })).toEqual([])
+    expect(getSavedCollapsedUris({ collapsedUris })).toStrictEqual([])
   },
 )
 
@@ -36,12 +36,12 @@ test('saved state readers restore valid values and deduplicate collapsed uris', 
   }
   expect(getSavedFilterValue(savedState)).toBe('error')
   expect(getSavedViewMode(savedState)).toBe(ProblemsViewMode.Table)
-  expect(getSavedCollapsedUris(savedState)).toEqual(['file:///a.ts', 'file:///b.ts'])
+  expect(getSavedCollapsedUris(savedState)).toStrictEqual(['file:///a.ts', 'file:///b.ts'])
 })
 
 test('saved state readers preserve empty values and zero view mode', () => {
   const savedState: unknown = { collapsedUris: [], filterValue: '', viewMode: 0 }
   expect(getSavedFilterValue(savedState)).toBe('')
   expect(getSavedViewMode(savedState)).toBe(0)
-  expect(getSavedCollapsedUris(savedState)).toEqual([])
+  expect(getSavedCollapsedUris(savedState)).toStrictEqual([])
 })

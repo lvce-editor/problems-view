@@ -17,7 +17,7 @@ test('toProblems maps a single diagnostic to a header item and a problem item', 
     },
   ]
   const problems = toProblems(diagnostics)
-  expect(problems).toEqual([
+  expect(problems).toStrictEqual([
     {
       code: '',
       columnIndex: 0,
@@ -65,7 +65,7 @@ test('toProblems falls back to default item values for missing diagnostic fields
     },
   ] as unknown as readonly Diagnostic[]
   const problems = toProblems(diagnostics)
-  expect(problems[1]).toEqual({
+  expect(problems[1]).toStrictEqual({
     code: '',
     columnIndex: 0,
     count: 0,
@@ -154,7 +154,7 @@ test('toProblems adds related locations beneath their diagnostic without increas
   const problems = toProblems(diagnostics)
 
   expect(problems[0].count).toBe(1)
-  expect(problems[2]).toEqual({
+  expect(problems[2]).toStrictEqual({
     code: '',
     columnIndex: 2,
     count: 0,
@@ -205,7 +205,7 @@ test.each([
 
   const problems = toProblems([diagnostic])
 
-  expect(problems.map((problem) => problem.type)).toEqual([ProblemType.None, expectedType, expectedType])
+  expect(problems.map((problem) => problem.type)).toStrictEqual([ProblemType.None, expectedType, expectedType])
   expect(problems.every((problem) => typeof problem.type === 'number')).toBe(true)
   expect(diagnostic.type).toBe(type)
 })
@@ -236,6 +236,6 @@ test('toProblems keeps valid diagnostic actions and drops invalid ones', () => {
     },
   ]
   const problems = toProblems(diagnostics)
-  expect(problems[1].actions).toEqual([{ args: ['a'], command: 'xyz.fix', label: 'Fix Problem' }])
+  expect(problems[1].actions).toStrictEqual([{ args: ['a'], command: 'xyz.fix', label: 'Fix Problem' }])
   expect(problems[2]).not.toHaveProperty('actions')
 })

@@ -5,7 +5,7 @@ import { getFileIconVirtualDom } from '../src/parts/GetFileIconVirtualDom/GetFil
 test('getFileIconVirtualDom returns correct virtual dom node', () => {
   const icon = 'test-icon.png'
   const result = getFileIconVirtualDom(icon)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     alt: '',
     childCount: 0,
     className: ClassNames.FileIcon,

@@ -17,7 +17,7 @@ test.each([
 
   await show2(uid, menuId, x, y, args)
 
-  expect(mockRpc.invocations).toEqual([['ContextMenu.show2', uid, menuId, x, y, args]])
+  expect(mockRpc.invocations).toStrictEqual([['ContextMenu.show2', uid, menuId, x, y, args]])
 })
 
 test('show2 passes through all parameters correctly', async () => {

@@ -17,7 +17,7 @@ test('getProblemsTableBodyVirtualDom returns correct dom structure with empty pr
       type: VirtualDomElements.Div,
     },
   ]
-  expect(dom).toEqual(expectedArray)
+  expect(dom).toStrictEqual(expectedArray)
 })
 
 test('getProblemsTableBodyVirtualDom returns correct dom structure with problems', () => {
@@ -48,7 +48,7 @@ test('getProblemsTableBodyVirtualDom returns correct dom structure with problems
   ]
   const dom = getProblemsTableBodyVirtualDom(problems)
 
-  expect(dom[0]).toEqual({
+  expect(dom[0]).toStrictEqual({
     childCount: 1,
     className: ClassNames.ProblemsTableBody,
     onClick: 5,

@@ -42,7 +42,7 @@ test('handleArrowLeft does not collapse if no expandable problem before focus', 
   const state: ProblemsState = { ...CreateDefaultState.createDefaultState(), collapsedUris: [], focusedIndex: 1, problems }
   const newState: ProblemsState = HandleArrowLeft.handleArrowLeft(state)
   expect(newState.focusedIndex).toBe(0)
-  expect(newState.collapsedUris).toEqual([])
+  expect(newState.collapsedUris).toStrictEqual([])
 })
 
 test('handleArrowLeft collapses Collapsed type as well', () => {
@@ -65,5 +65,5 @@ test('handleArrowLeft does not add duplicate collapsed uris', () => {
   state = HandleArrowLeft.handleArrowLeft(state)
   state = HandleArrowLeft.handleArrowLeft(state)
 
-  expect(state.collapsedUris).toEqual(['a'])
+  expect(state.collapsedUris).toStrictEqual(['a'])
 })

@@ -5,11 +5,11 @@ import * as DomEventListenerFunctions from '../src/parts/DomEventListenerFunctio
 import { getScrollBarVirtualDom } from '../src/parts/GetScrollBarVirtualDom/GetScrollBarVirtualDom.ts'
 
 test('getScrollBarVirtualDom hides an unnecessary scrollbar', () => {
-  expect(getScrollBarVirtualDom(0, false)).toEqual([])
+  expect(getScrollBarVirtualDom(0, false)).toStrictEqual([])
 })
 
 test('getScrollBarVirtualDom renders the scrollbar and thumb', () => {
-  expect(getScrollBarVirtualDom(40, false)).toEqual([
+  expect(getScrollBarVirtualDom(40, false)).toStrictEqual([
     {
       childCount: 1,
       className: `${ClassNames.ScrollBar} ${ClassNames.ScrollBarSmall}`,

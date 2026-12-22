@@ -48,7 +48,7 @@ test('getProblemsFilterVirtualDom returns correct dom structure without badge', 
       type: VirtualDomElements.Div,
     },
   ]
-  expect(dom).toEqual(expectedArray)
+  expect(dom).toStrictEqual(expectedArray)
 })
 
 test('getProblemsFilterVirtualDom returns correct dom structure with badge', () => {
@@ -105,5 +105,5 @@ test('getProblemsFilterVirtualDom returns correct dom structure with badge', () 
       type: VirtualDomElements.Div,
     },
   ]
-  expect(dom).toEqual(expectedArray)
+  expect(dom).toStrictEqual(expectedArray)
 })

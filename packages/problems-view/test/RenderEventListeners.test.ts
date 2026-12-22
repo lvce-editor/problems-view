@@ -11,7 +11,7 @@ test('renderEventListeners should return an array of event listeners', () => {
 test('renderEventListeners registers the problems toolbar actions', () => {
   const result = renderEventListeners()
 
-  expect(result).toEqual(
+  expect(result).toStrictEqual(
     expect.arrayContaining([
       {
         name: DomEventListenerFunctions.HandleClickMoreFilters,
@@ -36,7 +36,7 @@ test('renderEventListeners registers the problems toolbar actions', () => {
 test('renderEventListeners keeps scrollbar pointerdown from selecting a problem', () => {
   const result = renderEventListeners()
 
-  expect(result).toEqual(
+  expect(result).toStrictEqual(
     expect.arrayContaining([
       {
         name: DomEventListenerFunctions.HandleScrollBarPointerDown,
@@ -50,7 +50,7 @@ test('renderEventListeners keeps scrollbar pointerdown from selecting a problem'
 })
 
 test('column resizing captures the pointer without opening a problem', () => {
-  expect(renderEventListeners()).toEqual(
+  expect(renderEventListeners()).toStrictEqual(
     expect.arrayContaining([
       {
         name: DomEventListenerFunctions.HandleColumnResizeStart,

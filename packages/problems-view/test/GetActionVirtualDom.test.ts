@@ -10,5 +10,5 @@ test('getActionVirtualDom returns empty array for unknown action type', () => {
     type: ActionType.Select,
   }
   const result = getActionVirtualDom(action)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })

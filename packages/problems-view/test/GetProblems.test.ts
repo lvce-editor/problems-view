@@ -8,7 +8,7 @@ test('getProblems returns empty array', async () => {
     'Editor.getProblems': () => [],
   })
   const result = await getProblems('file:///test.ts')
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error: '',
     problems: [],
   })
@@ -20,7 +20,7 @@ test('getProblems returns empty array for non-empty state', async () => {
     'Editor.getProblems': () => [],
   })
   const result = await getProblems('file:///test.ts')
-  expect(result).toEqual({ error: '', problems: [] })
+  expect(result).toStrictEqual({ error: '', problems: [] })
 })
 
 test('getProblems returns cross-file diagnostics while a file is active', async () => {
@@ -33,7 +33,7 @@ test('getProblems returns cross-file diagnostics while a file is active', async 
   })
   const result = await getProblems('file:///two.ts')
   expect(result.problems).toHaveLength(4)
-  expect(new Set(result.problems.map((problem) => problem.uri))).toEqual(new Set(['file:///one.ts', 'file:///two.ts']))
+  expect(new Set(result.problems.map((problem) => problem.uri))).toStrictEqual(new Set(['file:///one.ts', 'file:///two.ts']))
 })
 
 test('getProblems removes duplicate diagnostics from multiple open editors', async () => {
@@ -66,7 +66,7 @@ test('getProblems filters diagnostics from cached editors that are not visible',
 
   const result = await getProblems('file:///settings.json')
 
-  expect(new Set(result.problems.map((problem) => problem.uri))).toEqual(new Set(['file:///settings.json']))
+  expect(new Set(result.problems.map((problem) => problem.uri))).toStrictEqual(new Set(['file:///settings.json']))
   expect(result.problems.some((problem) => problem.message === 'hidden TypeScript problem')).toBe(false)
 })
 
@@ -93,8 +93,8 @@ test('getProblems does not query diagnostics when there is no active file', asyn
   using mockRpc = EditorWorker.registerMockRpc({
     'Editor.getProblems': () => [{ message: 'one', uri: 'file:///one.ts' }],
   })
-  await expect(getProblems('')).resolves.toEqual({ error: '', problems: [] })
-  expect(mockRpc.invocations).toEqual([])
+  await expect(getProblems('')).resolves.toStrictEqual({ error: '', problems: [] })
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('getProblems returns an error when querying diagnostics fails', async () => {
@@ -104,5 +104,5 @@ test('getProblems returns an error when querying diagnostics fails', async () =>
       throw new Error('diagnostics failed')
     },
   })
-  await expect(getProblems('file:///test.ts')).resolves.toEqual({ error: 'Error: diagnostics failed', problems: [] })
+  await expect(getProblems('file:///test.ts')).resolves.toStrictEqual({ error: 'Error: diagnostics failed', problems: [] })
 })

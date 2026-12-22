@@ -12,7 +12,6 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, Main, P
     { content: 'second', uri: secondUri },
     { content: 'third', uri: thirdUri },
   ])
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
   await Main.openUri(firstUri)
   await Main.openUri(secondUri)

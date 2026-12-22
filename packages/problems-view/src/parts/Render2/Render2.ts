@@ -1,7 +1,8 @@
 import { ViewletCommand as ViewletCommandConstants } from '@lvce-editor/constants'
 import type { ViewletCommand } from '../ViewletCommand/ViewletCommand.ts'
 import * as ApplyRender from '../ApplyRender/ApplyRender.ts'
-import * as ProblemStates from '../ProblemsStates/ProblemsStates.ts'
+import * as Diff2 from '../Diff2/Diff2.ts'
+import * as ProblemsStates from '../ProblemsStates/ProblemsStates.ts'
 import * as RendererProcess from '../RendererProcess/RendererProcess.ts'
 
 const renderDirect = async (uid: number, commands: readonly ViewletCommand[]): Promise<readonly ViewletCommand[]> => {
@@ -12,9 +13,10 @@ const renderDirect = async (uid: number, commands: readonly ViewletCommand[]): P
 }
 
 export const render2 = (uid: number, diffResult: readonly number[]): readonly ViewletCommand[] | Promise<readonly ViewletCommand[]> => {
-  const { newState, oldState } = ProblemStates.get(uid)
-  ProblemStates.set(uid, newState, newState)
-  const commands = ApplyRender.applyRender(oldState, newState, diffResult)
+  const pendingDiffs = [...new Set([...diffResult, ...Diff2.diff2(uid)])]
+  const { newState, oldState } = ProblemsStates.get(uid)
+  ProblemsStates.set(uid, newState, newState)
+  const commands = ApplyRender.applyRender(oldState, newState, pendingDiffs)
   if (!RendererProcess.isConnected()) {
     return commands
   }
