@@ -106,3 +106,67 @@ test('getProblems returns an error when querying diagnostics fails', async () =>
   })
   await expect(getProblems('file:///test.ts')).resolves.toStrictEqual({ error: 'Error: diagnostics failed', problems: [] })
 })
+
+test('getProblems keeps a diagnostic whose owning editor is visible even when its uri is a config file', async () => {
+  RendererWorker.registerMockRpc({ 'GetActiveEditor.getVisibleEditorUris': () => ['file:///source.ts'] })
+  EditorWorker.registerMockRpc({
+    'Editor.getProblems': () => [
+      {
+        code: '',
+        columnIndex: 0,
+        editorUri: 'file:///source.ts',
+        message: 'ESLint configuration error: failed to evaluate',
+        rowIndex: 0,
+        source: 'eslint',
+        type: 'error',
+        uri: 'file:///eslint.config.js',
+      },
+    ],
+  })
+  const result = await getProblems('file:///source.ts')
+  expect(result.error).toBe('')
+  expect(result.problems.map((problem) => problem.message)).toStrictEqual(['', 'ESLint configuration error: failed to evaluate'])
+  expect(result.problems[0].uri).toBe('file:///eslint.config.js')
+  expect(result.problems[1].uri).toBe('file:///eslint.config.js')
+})
+
+test('getProblems lists a config error once when several visible editors report it', async () => {
+  const diagnostic = {
+    code: '',
+    columnIndex: 0,
+    message: 'ESLint configuration error: failed to evaluate',
+    rowIndex: 0,
+    source: 'eslint',
+    type: 'error',
+    uri: 'file:///eslint.config.js',
+  }
+  RendererWorker.registerMockRpc({ 'GetActiveEditor.getVisibleEditorUris': () => ['file:///one.ts', 'file:///two.ts'] })
+  EditorWorker.registerMockRpc({
+    'Editor.getProblems': () => [
+      { ...diagnostic, editorUri: 'file:///one.ts' },
+      { ...diagnostic, editorUri: 'file:///two.ts' },
+    ],
+  })
+  const result = await getProblems('file:///one.ts')
+  expect(result.problems.filter((problem) => problem.message === diagnostic.message)).toHaveLength(1)
+})
+
+test('getProblems filters a diagnostic when neither its owning editor nor its uri is visible', async () => {
+  RendererWorker.registerMockRpc({ 'GetActiveEditor.getVisibleEditorUris': () => ['file:///source.ts'] })
+  EditorWorker.registerMockRpc({
+    'Editor.getProblems': () => [
+      {
+        code: '',
+        columnIndex: 0,
+        editorUri: 'file:///hidden.ts',
+        message: 'hidden config error',
+        rowIndex: 0,
+        source: 'eslint',
+        type: 'error',
+        uri: 'file:///eslint.config.js',
+      },
+    ],
+  })
+  const result = await getProblems('file:///source.ts')
+  expect(result.problems).toStrictEqual([])
+})
