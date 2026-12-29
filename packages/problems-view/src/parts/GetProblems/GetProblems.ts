@@ -18,7 +18,13 @@ export const getProblems = async (activeUri: string, applicationId?: string): Pr
     ])
     const visibleUriSet = new Set(visibleUris)
     visibleUriSet.add(activeUri)
-    const diagnostics = getUniqueDiagnostics(allDiagnostics.filter((diagnostic) => visibleUriSet.has(diagnostic.uri)))
+    // A diagnostic is shown when its own uri or the editor that reported it is visible.
+    // Config errors often point at a file that is not open, such as eslint.config.js.
+    const diagnostics = getUniqueDiagnostics(
+      allDiagnostics.filter(
+        (diagnostic) => visibleUriSet.has(diagnostic.uri) || (diagnostic.editorUri !== undefined && visibleUriSet.has(diagnostic.editorUri)),
+      ),
+    )
     const problems = toProblems(diagnostics)
     return {
       error: '',
