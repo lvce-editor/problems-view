@@ -2,11 +2,11 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'problems.numeric-types'
 
-export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, Main, Panel }) => {
+export const test: Test = async ({ expect, Extension, FileSystem, Locator, Main, Panel, Workspace }) => {
+  await using _extension = await Extension.addWebExtension(import.meta.resolve(`../fixtures/${name}`))
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/file1.xyz`, 'content')
-  await Command.execute('Workspace.setUri', tmpDir)
-  await Extension.addWebExtension(import.meta.resolve(`../fixtures/${name}`))
+  await Workspace.setUri(tmpDir)
   await Main.openUri(`${tmpDir}/file1.xyz`)
   await Panel.openProblems()
 
