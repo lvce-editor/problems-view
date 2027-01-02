@@ -2,7 +2,8 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'problems.close-settings-diagnostics'
 
-export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, Main, Panel, Settings }) => {
+export const test: Test = async ({ expect, Extension, FileSystem, Locator, Main, Panel, Settings, Workspace }) => {
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/problems.settings-diagnostics'))
   const tmpDir = await FileSystem.getTmpDir()
   const settingsUri = `${tmpDir}/settings.json`
   const otherUri = `${tmpDir}/other.js`
@@ -10,8 +11,7 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
     { content: '{}', uri: settingsUri },
     { content: 'const other = true', uri: otherUri },
   ])
-  await Command.execute('Workspace.setUri', tmpDir)
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/problems.settings-diagnostics'))
+  await Workspace.setUri(tmpDir)
   await Extension.disableWorkspace('test.settings-diagnostics')
   await Settings.update({ 'editor.diagnostics': true })
   await Main.openUri(settingsUri)

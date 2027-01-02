@@ -2,12 +2,12 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'problems.action-invalid-command-missing'
 
-export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, Main, Panel }) => {
+export const test: Test = async ({ expect, Extension, FileSystem, Locator, Main, Panel, Workspace }) => {
   // arrange
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/problems.actions'))
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/missing-command.xyz`, 'content 1')
-  await Command.execute('Workspace.setUri', tmpDir)
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/problems.actions'))
+  await Workspace.setUri(tmpDir)
   await Main.openUri(`${tmpDir}/missing-command.xyz`)
   await Panel.openProblems()
 

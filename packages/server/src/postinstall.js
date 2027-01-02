@@ -21,7 +21,7 @@ const syntaxHighlightingWorkerPath = join(nodeModulesPath, '@lvce-editor', 'synt
 
 const mainAreaWorkerPath = join(nodeModulesPath, '@lvce-editor', 'main-area-worker', 'dist', 'mainAreaWorkerMain.js')
 
-const testWorkerPath = join(nodeModulesPath, '@lvce-editor', 'test-worker', 'dist', 'testWorkerMain.js')
+const testWorkerPath = join(nodeModulesPath, '@lvce-editor', 'test-worker-runtime', 'dist', 'testWorkerMain.js')
 
 const serverStaticPath = join(nodeModulesPath, '@lvce-editor', 'static-server', 'static')
 

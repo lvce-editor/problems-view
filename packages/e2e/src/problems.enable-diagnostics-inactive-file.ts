@@ -1,14 +1,14 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'problems.enable-diagnostics-inactive-file'
-export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, Main, Panel, Settings }) => {
+export const test: Test = async ({ expect, Extension, FileSystem, Locator, Main, Panel, Settings, Workspace }) => {
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/problems.enable-diagnostics'))
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.setFiles([
     { content: 'content 1', uri: `${tmpDir}/file1.js` },
     { content: 'plain text', uri: `${tmpDir}/active.txt` },
   ])
-  await Command.execute('Workspace.setUri', tmpDir)
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/problems.enable-diagnostics'))
+  await Workspace.setUri(tmpDir)
   await Extension.disableWorkspace('test.enable-diagnostics')
   await Settings.update({ 'editor.diagnostics': true })
   await Main.openUri(`${tmpDir}/file1.js`)

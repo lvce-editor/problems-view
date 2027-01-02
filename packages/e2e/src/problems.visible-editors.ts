@@ -1,7 +1,8 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'problems.visible-editors'
-export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, Main, Panel, Settings }) => {
+export const test: Test = async ({ expect, Extension, FileSystem, Locator, Main, Panel, Settings, Workspace }) => {
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/problems.enable-diagnostics'))
   const tmpDir = await FileSystem.getTmpDir()
   const javascriptUri = `${tmpDir}/geometry.js`
   const settingsUri = `${tmpDir}/settings.js`
@@ -9,8 +10,7 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
     { content: 'const geometry = 1', uri: javascriptUri },
     { content: 'const settings = true', uri: settingsUri },
   ])
-  await Command.execute('Workspace.setUri', tmpDir)
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/problems.enable-diagnostics'))
+  await Workspace.setUri(tmpDir)
   await Extension.disableWorkspace('test.enable-diagnostics')
   await Settings.update({ 'editor.diagnostics': true })
   await Main.openUri(javascriptUri)

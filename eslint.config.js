@@ -30,4 +30,24 @@ export default defineConfig([
       'jest/expect-expect': 'off',
     },
   },
+  {
+    // test-worker's Test parameter type is not readonly, so this rule reports unchanged e2e files.
+    files: ['packages/e2e/**'],
+    rules: { '@typescript-eslint/prefer-readonly-parameter-types': 'off' },
+  },
+  {
+    // These tests cover real DOM input.
+    files: ['packages/e2e/**/*.ts'],
+    rules: {
+      '@typescript-eslint/no-deprecated': [
+        'error',
+        {
+          allow: [
+            { from: 'package', name: 'click', package: '@lvce-editor/test-worker' },
+            { from: 'package', name: 'dispatchEvent', package: '@lvce-editor/test-worker' },
+          ],
+        },
+      ],
+    },
+  },
 ])
